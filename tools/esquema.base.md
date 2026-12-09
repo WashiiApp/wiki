@@ -46,6 +46,20 @@ O grupo (humano) fornece as fontes e faz as perguntas. Você ({{FERRAMENTA}}) es
 - Frontmatter com `codigo: RF-001` (igual ao prefixo do arquivo). Códigos são sequenciais e **nunca reutilizados**; itens obsoletos viram `status: deprecated` e apontam o sucessor.
 - Não crie tipos novos sem avisar o humano; se criar, documente em `wiki/glossario/tipos.md`.
 
+## Modelos de página
+Antes de criar uma página de qualquer um dos tipos abaixo, **leia o modelo correspondente** em `modelos/` e siga a estrutura. Substitua todos os campos `<...>`, e nunca deixe placeholder ou código `-000` numa página final.
+
+| Tipo | Modelo |
+|---|---|
+| Requisito Funcional | `modelos/requisito-funcional.md` |
+| Requisito Não Funcional | `modelos/requisito-funcional.md` (troque `type` e use o código `RNF-###`) |
+| Regra de Negócio | `modelos/regra-de-negocio.md` |
+| Entidade | `modelos/entidade.md` |
+| Caso de Uso | `modelos/caso-de-uso.md` |
+| Pendência | `modelos/pendencia.md` |
+
+Fonte, Ator, Termo, Decisão e Síntese não têm modelo: siga a seção "Como escrever cada tipo" e o frontmatter acima. Os modelos ficam fora de `wiki/` e não fazem parte do bundle, então não os edite nem os mova.
+
 ## Frontmatter
 ```yaml
 ---

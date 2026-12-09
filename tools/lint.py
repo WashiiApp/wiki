@@ -58,6 +58,11 @@ for f in files:
         tipo = str(fm.get("type", "")).strip() if isinstance(fm, dict) else ""
         if not tipo: erros.append(f"{rel}: campo 'type' ausente ou vazio"); continue
         tipos_pag[cid] = tipo
+        # modelo não preenchido
+        if re.search(r"<[^<>\n]+>", m.group(1)):
+            proj.append(f"{rel}: placeholder '<...>' no frontmatter (modelo não preenchido)")
+        if re.search(r"-0+$", str(fm.get("codigo", "")).strip()):
+            proj.append(f"{rel}: código placeholder ({fm.get('codigo')}); use o próximo número real")
         for k in ("title", "description"):
             if not fm.get(k): avisos.append(f"{rel}: campo recomendado '{k}' ausente")
         if isinstance(fm.get("generated"), dict) and "at" in fm["generated"]:
@@ -101,6 +106,10 @@ for f in files:
             if tipo == "Pendência" and fm.get("status", "draft") == "draft":
                 avisos.append(f"{rel}: pendência em aberto")
         body = txt[m.end():]
+        if re.search(r"\[\^<[^<>\n]+>\]", body):
+            proj.append(f"{rel}: rodapé com placeholder '<...>' (modelo não preenchido)")
+        if "…" in body:
+            avisos.append(f"{rel}: contém '…' (possível trecho de modelo não preenchido)")
     for tgt in LINK.findall(body):
         if re.match(r"[a-z]+://", tgt): continue
         if re.search(r"(^|/)raw/", tgt) and tipo != "Fonte":
