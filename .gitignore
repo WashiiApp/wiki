@@ -1,0 +1,12 @@
+# Estado da interface e cache do Obsidian
+.obsidian/workspace*
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# Arquivos temporários do sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+
+__pycache__/
+.env
