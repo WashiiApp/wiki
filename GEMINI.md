@@ -1,8 +1,8 @@
 # GEMINI.md — Esquema do LLM Wiki: Washii (Sistema de Agendamento para Lava-Jato e Estética Automotiva)
 
 Projeto **acadêmico** chamado **Washii**. Esta wiki é a base de conhecimento viva e rastreável da análise e do projeto do sistema: minimundo → regras de negócio → requisitos → modelo conceitual → casos de uso.
-O grupo (humano) fornece as fontes e faz as perguntas. Você (Antigravity) escreve e mantém **toda** a pasta `wiki/`.
-(Arquivo gerado de `tools/esquema.base.md` por `tools/gerar-esquemas.sh`. Só o humano o altera; sugira mudanças quando as vir necessárias.)
+O grupo (humano) fornece as fontes e faz as perguntas. Você (Gemini CLI) escreve e mantém **toda** a pasta `wiki/`.
+(Arquivo gerado de `tools/esquema.base.md` por `tools/gerar_esquemas.py`. Só o humano o altera; sugira mudanças quando as vir necessárias.)
 
 ## Camadas
 1. `raw/` — fontes brutas: minimundo, requisitos, regras de negócio, atas, enunciados, diagramas. **Imutável**: nunca edite, apague ou renomeie.
@@ -84,7 +84,8 @@ sources:
 3. Extraia e crie/atualize páginas (ver abaixo), fundindo com o que já existe em vez de duplicar.
 4. Contradição com a wiki → registre nas duas páginas e abra Pendência; não sobrescreva em silêncio.
 5. Atualize `index.md` das pastas afetadas, `sinteses/matriz-rastreabilidade.md` e o `log.md`.
-6. Termine listando: páginas criadas/alteradas, pendências abertas, suposições feitas.
+6. Rode `python tools/lint.py` e corrija todo `ERRO` e `PROJ` antes de encerrar. Se o PyYAML não estiver instalado, avise o humano em vez de pular a checagem.
+7. Termine listando: páginas criadas/alteradas, pendências abertas, suposições feitas.
 
 ### Ingest do **minimundo**
 Leia frase a frase e extraia, nesta ordem: (a) **atores** e papéis; (b) **entidades** e atributos; (c) **relacionamentos** e cardinalidades; (d) **regras de negócio** (restrições, condições, políticas); (e) **requisitos funcionais** implícitos nos verbos do texto; (f) **termos** do glossário. Cada item cita o trecho. Toda frase vaga ("geralmente", "pode ser", "normalmente") vira Pendência. Ao final, gere/atualize `sinteses/modelo-conceitual.md`.
