@@ -1,7 +1,7 @@
 # GEMINI.md — Esquema do LLM Wiki: Washii (Sistema de Agendamento para Lava-Jato e Estética Automotiva)
 
 Projeto **acadêmico** chamado **Washii**. Esta wiki é a base de conhecimento viva e rastreável da análise e do projeto do sistema: minimundo → regras de negócio → requisitos → modelo conceitual → casos de uso.
-O grupo (humano) fornece as fontes e faz as perguntas. Você (Gemini CLI) escreve e mantém **toda** a pasta `wiki/`.
+O grupo (humano) fornece as fontes e faz as perguntas. Você (Antigravity) escreve e mantém **toda** a pasta `wiki/`.
 (Arquivo gerado de `tools/esquema.base.md` por `tools/gerar_esquemas.py`. Só o humano o altera; sugira mudanças quando as vir necessárias.)
 
 ## Camadas
