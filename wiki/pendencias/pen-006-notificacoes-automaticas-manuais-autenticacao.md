@@ -1,0 +1,34 @@
+---
+type: Pendência
+codigo: PEN-006
+title: Disparo de notificações e requisitos ausentes de leitura e autenticação
+description: Não está claro se notificações são automáticas ou manuais, nem existem RFs para leitura de notificações e login/autenticação.
+origem: derivada
+status: draft
+generated: { by: gemini/gemini-4, at: 2026-12-09T21:20:00-03:00 }
+verified: []
+sources:
+  - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
+  - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+---
+
+# Pergunta
+
+1. As [Notificações](../entidades/notificacao.md) ([RF-019](../requisitos/rf-019-geracao-notificacoes-agendamento.md)) são disparadas automaticamente pelo sistema em eventos do agendamento (ex.: criação, cancelamento, conclusão), enviadas manualmente como mensagens entre [Cliente](../atores/cliente.md) e [Lava-jato](../atores/lava-jato.md), ou ambos?
+2. Faltam requisitos funcionais explícitos para listar notificações e atualizar `status de leitura` (`true`/`false`), bem como para autenticação/login e recuperação de senha (embora [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) exija "clientes autenticados" e [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md) inclua `senha`). Devemos criar novos RFs para essas lacunas?
+
+# Onde surgiu
+
+* [Minimundo](../fontes/minimundo.md) (parágrafo 7) — afirma "o sistema gerencia o disparo de notificações" e "direcionadas do cliente para o lava-jato, ou vice-versa".
+* [RF-019](../requisitos/rf-019-geracao-notificacoes-agendamento.md) — prevê apenas geração de notificações, sem listar visualização ou marcação de leitura.
+* [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) — exige "clientes autenticados", sem RF correspondente de login/autenticação em `requisitos.md`.
+
+# Opções
+
+1. Confirmar modelo híbrido ou automático de notificações e adicionar RFs específicos para autenticação/gestão de sessão e visualização/marcação de leitura de notificações.
+2. Tratar login e leitura de notificações como requisitos implícitos de autenticação/notificação, registrando RFs derivados na wiki.
+
+# Impacto
+
+Sem essa definição, há lacuna funcional no fluxo de autenticação (necessário para [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) e [RNF-002](../requisitos/rnf-002-seguranca-rls.md)) e no uso real do atributo `status de leitura` de [Notificação](../entidades/notificacao.md).

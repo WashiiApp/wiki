@@ -1,0 +1,34 @@
+---
+type: Pendência
+codigo: PEN-005
+title: Escala de avaliação, obrigatoriedade cadastral e múltiplos turnos
+description: Detalhes não especificados sobre escala de satisfação, obrigatoriedade de foto de perfil, unicidade de placa e turnos/feriados no expediente.
+origem: derivada
+status: draft
+generated: { by: gemini/gemini-4, at: 2026-12-09T21:20:00-03:00 }
+verified: []
+sources:
+  - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
+  - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+---
+
+# Pergunta
+
+1. Qual é a escala e tipo de dado de `nível de satisfação` na [Avaliação](../entidades/avaliacao.md) (ex.: inteiro de 1 a 5 estrelas, ou enumeração)?
+2. A `foto de perfil` em [Usuário](../entidades/usuario.md) ([RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md)) é realmente obrigatória no cadastro inicial ou opcional?
+3. A `placa` do [Veículo](../entidades/veiculo.md) ([RF-007](../requisitos/rf-007-dados-veiculo.md)) deve seguir validação de formato (padrão Brasil/Mercosul) e unicidade global ou por cliente?
+4. Um [Lava-jato](../entidades/lava-jato.md) pode cadastrar múltiplos intervalos no mesmo dia da semana em [Dia de Expediente](../entidades/dia-de-expediente.md) (ex.: pausa de almoço) ou exceções para feriados ([RF-004](../requisitos/rf-004-cadastro-dias-expediente.md), [RN-003](../regras-de-negocio/rn-003-restricao-horario-expediente.md))?
+
+# Onde surgiu
+
+* [Minimundo](../fontes/minimundo.md) (parágrafos 2, 3, 4 e 5) e [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-004](../requisitos/rf-004-cadastro-dias-expediente.md), [RF-007](../requisitos/rf-007-dados-veiculo.md), [RF-018](../requisitos/rf-018-avaliacao-servicos-cliente.md).
+
+# Opções
+
+1. Definir escala `1..5` para avaliação, tornar `foto de perfil` opcional com avatar padrão, validar placa por regex sem unicidade global (ou unicidade entre veículos ativos do mesmo cliente), e permitir 1 ou mais turnos por dia da semana.
+2. Manter foto obrigatória no cadastro e restringir expediente a um único par início/término por dia da semana.
+
+# Impacto
+
+Afeta validações de entrada, restrições de unicidade no banco ([PostgreSQL](../requisitos/rnf-003-banco-postgresql.md)) e cardinalidade de [Dia de Expediente](../entidades/dia-de-expediente.md).

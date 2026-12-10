@@ -1,3 +1,10 @@
 # pendencias
 
-(vazio — preenchido durante o ingest)
+* [PEN-001 Status em andamento no ciclo de vida do agendamento](pen-001-status-em-andamento-agendamento.md) - Contradição entre fontes sobre a existência e as transições do status em andamento no agendamento.
+* [PEN-002 Cálculo de sobreposição na capacidade simultânea e limite de expediente](pen-002-sobreposicao-horarios-expediente.md) - Falta definir se a capacidade simultânea e o expediente consideram a duração total do atendimento e qual a granularidade dos slots.
+* [PEN-003 Escopo do painel gerencial de relatórios operacionais](pen-003-escopo-painel-gerencial-relatorios.md) - O requisito RF24 não detalha quais métricas, relatórios, filtros ou períodos devem compor o painel gerencial do lava-jato.
+* [PEN-004 Critérios de busca por proximidade, categorias de serviço e provedor de mapas](pen-004-busca-proximidade-categorias-mapas.md) - Faltam regras de busca por localidade/proximidade, lista fechada de categorias de serviço e definição do provedor de mapas.
+* [PEN-005 Escala de avaliação, obrigatoriedade cadastral e múltiplos turnos](pen-005-escala-avaliacao-obrigatoriedade-cadastros.md) - Detalhes não especificados sobre escala de satisfação, obrigatoriedade de foto de perfil, unicidade de placa e turnos/feriados no expediente.
+* [PEN-006 Disparo de notificações e requisitos ausentes de leitura e autenticação](pen-006-notificacoes-automaticas-manuais-autenticacao.md) - Não está claro se notificações são automáticas ou manuais, nem existem RFs para leitura de notificações e login/autenticação.
+* [PEN-007 Relação entre status ativo e soft delete e bloqueio de inativos](pen-007-relacao-status-ativo-soft-delete.md) - Falta esclarecer se status ativo e soft delete são o mesmo mecanismo e se serviços ou lava-jatos inativos bloqueiam novos agendamentos.
+* [PEN-008 Política de cancelamento pelo cliente e escopo da comunicação em tempo real](pen-008-politica-cancelamento-tempo-real.md) - Faltam regras de antecedência/restrição para cancelamento e definição técnica dos eventos em tempo real de RNF04.
