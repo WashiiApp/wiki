@@ -10,3 +10,17 @@ Thumbs.db
 
 __pycache__/
 .env
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains (IntelliJ IDEA, WebStorm, etc.)
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Editores / agentes locais
+.antigravity/
+*.bak
