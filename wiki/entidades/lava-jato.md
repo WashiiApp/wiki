@@ -11,11 +11,14 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
 ---
 
 # Descrição
 
 Especialização de [Usuário](./usuario.md) que representa o estabelecimento prestador de serviços de lava-jato no sistema Washii.[^minimundo] (localização: parágrafos 2 e 3)
+
+No banco PostgreSQL (tabela `lava_jato`), a leitura (`SELECT`) é pública (`anon` e `authenticated`, [RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)) para busca de estabelecimentos na plataforma, enquanto `INSERT` e `UPDATE` são restritos exclusivamente ao dono do estabelecimento (`id = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.A) A eventual filtragem de estabelecimentos inativos na vitrine está registrada em [PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md).
 
 # Atributos
 
@@ -42,3 +45,4 @@ Especialização de [Usuário](./usuario.md) que representa o estabelecimento pr
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
+[^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)

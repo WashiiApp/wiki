@@ -11,11 +11,14 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
 ---
 
 # Descrição
 
 Especialização de [Usuário](./usuario.md) que representa os clientes finais do sistema Washii, responsáveis por gerenciar seus [Veículos](./veiculo.md), solicitar [Agendamentos](./agendamento.md) e publicar [Avaliações](./avaliacao.md).[^minimundo] (localização: parágrafos 2, 4, 5 e 6)
+
+No banco PostgreSQL (tabela `cliente`), não há acesso para `anon`; `SELECT`, `INSERT` e `UPDATE` são restritos estritamente ao próprio perfil autenticado (`id = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.A)
 
 # Atributos
 
@@ -33,3 +36,4 @@ Especialização de [Usuário](./usuario.md) que representa os clientes finais d
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
+[^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)

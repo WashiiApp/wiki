@@ -1,4 +1,5 @@
 # sinteses
 
+* [Arquitetura de Segurança e Controle de Acesso do sistema Washii](arquitetura-seguranca.md) - Consolidação das duas camadas de segurança no banco PostgreSQL (GRANT/REVOKE e RLS via Supabase Auth), matriz de permissões por tabela e pendências abertas.
 * [Matriz de Rastreabilidade do sistema Washii](matriz-rastreabilidade.md) - Mapeamento completo entre fontes, requisitos funcionais e não funcionais, regras de negócio, entidades, atores e pendências.
 * [Modelo Conceitual do sistema Washii](modelo-conceitual.md) - Consolidação das entidades, atributos, relacionamentos e cardinalidades extraídos do minimundo e refinados pelas regras de negócio e requisitos.

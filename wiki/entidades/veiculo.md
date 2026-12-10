@@ -11,13 +11,14 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
 ---
 
 # Descrição
 
 Entidade que representa cada veículo cadastrado e gerenciado por um [Cliente](./cliente.md), utilizado como alvo único de cada [Agendamento](./agendamento.md).[^minimundo] (localização: parágrafos 4 e 6)
 
-Sua inativação e exclusão são condicionadas à ausência de agendamentos ativos segundo [RN-005](../regras-de-negocio/rn-005-validacao-veiculo-ativo.md).
+Sua inativação e exclusão são condicionadas à ausência de agendamentos ativos segundo [RN-005](../regras-de-negocio/rn-005-validacao-veiculo-ativo.md). No banco PostgreSQL (tabela `veiculo`), não há acesso para `anon`, e `SELECT`, `INSERT` e `UPDATE` (sem `DELETE`) são restritos exclusivamente ao cliente titular (`id_cliente = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.C)
 
 # Atributos
 
@@ -38,3 +39,4 @@ Sua inativação e exclusão são condicionadas à ausência de agendamentos ati
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
+[^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)

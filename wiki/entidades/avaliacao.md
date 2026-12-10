@@ -11,11 +11,14 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
 ---
 
 # Descrição
 
 Entidade que registra a opinião de um [Cliente](./cliente.md) sobre um [Serviço](./servico.md) prestado, condicionada à existência de um [Agendamento](./agendamento.md) com status `concluído` e sem duplicidade por atendimento ([RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md)).[^minimundo] [^regras-de-negocio] (localização: minimundo parágrafo 5; RN07)
+
+No banco PostgreSQL (tabela `avaliacao`), a leitura (`SELECT`) é pública ([RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)) para reputação e vitrine dos estabelecimentos, enquanto `INSERT`, `UPDATE` e `DELETE` ([Hard delete](../glossario/hard-delete.md)) são restritos exclusivamente ao cliente que realizou o atendimento e criou o registro ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, subseção 3 e tabela RESUMO; Seção 3.F) A contradição entre exclusão física e [RNF-005](../requisitos/rnf-005-soft-delete.md) (e impacto na unicidade de [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md)) está registrada em [PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md).
 
 A escala de `nível de satisfação` está em aberto em [PEN-005](../pendencias/pen-005-escala-avaliacao-obrigatoriedade-cadastros.md).
 
@@ -36,3 +39,4 @@ A escala de `nível de satisfação` está em aberto em [PEN-005](../pendencias/
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
+[^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)

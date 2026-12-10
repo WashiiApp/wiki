@@ -11,6 +11,7 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
 ---
 
 # Pergunta
@@ -23,6 +24,7 @@ sources:
 * [Minimundo](../fontes/minimundo.md) (parágrafo 7) — afirma "o sistema gerencia o disparo de notificações" e "direcionadas do cliente para o lava-jato, ou vice-versa".
 * [RF-019](../requisitos/rf-019-geracao-notificacoes-agendamento.md) — prevê apenas geração de notificações, sem listar visualização ou marcação de leitura.
 * [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) — exige "clientes autenticados", sem RF correspondente de login/autenticação em `requisitos.md`.
+* [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2 e Seção 3.D) — define autenticação via Supabase Auth ([RNF-007](../requisitos/rnf-007-autenticacao-supabase-auth.md), gerando [PEN-011](./pen-011-integracao-spring-boot-supabase-auth-rls.md)) e concede `SELECT / INSERT / UPDATE` em `notificacao` aos usuários envolvidos no agendamento, mas sem esclarecer se a inserção é manual ou disparada pelo sistema nem formalizar RFs de login e leitura.
 
 # Opções
 

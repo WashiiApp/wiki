@@ -11,6 +11,7 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
 ---
 
 # Papel no sistema
@@ -27,6 +28,11 @@ Representado no modelo conceitual pela entidade [Cliente](../entidades/cliente.m
 * Avaliar serviços concluídos ([RF-018](../requisitos/rf-018-avaliacao-servicos-cliente.md), [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md)).[^minimundo] [^regras-de-negocio] (localização: minimundo parágrafo 5; RN07)
 * Enviar e receber [Notificações](../entidades/notificacao.md) vinculadas a um agendamento ([RF-019](../requisitos/rf-019-geracao-notificacoes-agendamento.md)).[^minimundo] (localização: parágrafo 7)
 
+# Escopo de acesso e segurança
+
+No banco de dados, o Cliente opera sob o papel `authenticated` (autenticado via Supabase Auth, [RNF-007](../requisitos/rnf-007-autenticacao-supabase-auth.md)) e tem seu acesso delimitado por políticas RLS ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md), [RN-010](../regras-de-negocio/rn-010-isolamento-transacional-cliente-lava-jato.md)): gerencia apenas seu próprio registro de usuário/cliente, telefones, veículos e avaliações criadas por si, e acessa somente agendamentos e notificações vinculados aos seus veículos.[^seguranca] (localização: Seção 2, Nota de Arquitetura; Seção 3, módulos A, C, D, E e F)
+
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
+[^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)

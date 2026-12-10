@@ -30,3 +30,5 @@
 * [RNF-003 Utilizar banco de dados PostgreSQL](rnf-003-banco-postgresql.md) - O sistema deve utilizar um banco de dados relacional PostgreSQL.
 * [RNF-004 Operar online com comunicação em tempo real](rnf-004-comunicacao-tempo-real.md) - A aplicação web/API deve operar em ambiente online para permitir comunicação em tempo real entre clientes e lava-jatos.
 * [RNF-005 Implementar soft delete para preservação de histórico](rnf-005-soft-delete.md) - O sistema deve implementar soft delete para preservar os registros originais no banco de dados e seus históricos.
+* [RNF-006 Controlar privilégios de acesso por objeto via GRANT e REVOKE](rnf-006-controle-privilegios-grant-revoke.md) - O banco de dados PostgreSQL deve aplicar controle de privilégios por objeto via GRANT e REVOKE segundo o Princípio do Menor Privilégio para os papéis anon e authenticated.
+* [RNF-007 Utilizar Supabase Auth para autenticação e identificação de sessão](rnf-007-autenticacao-supabase-auth.md) - O sistema deve autenticar usuários via Supabase Auth e utilizar a função auth.uid() para identificar o UUID do usuário autenticado nas políticas de segurança do banco.
