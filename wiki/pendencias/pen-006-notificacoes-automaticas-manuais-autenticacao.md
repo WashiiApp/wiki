@@ -14,6 +14,8 @@ sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: uc01, resource: /fontes/uc01-realizar-agendamento.md, title: Caso de Uso UC01 - Realizar Agendamento }
   - { id: uc13, resource: /fontes/uc13-gerenciar-status-agendamento.md, title: Caso de Uso UC13 - Gerenciar Status do Agendamento }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
+  - { id: contrato-notificacao-controller, resource: /fontes/contrato-notificacao-controller.md, title: Contrato de API - NotificacaoController }
 ---
 
 # Pergunta
@@ -28,6 +30,10 @@ sources:
 * [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) — exige "clientes autenticados", sem RF correspondente de login/autenticação em `requisitos.md`.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2 e Seção 3.D) — define autenticação via Supabase Auth ([RNF-007](../requisitos/rnf-007-autenticacao-supabase-auth.md), gerando [PEN-011](./pen-011-integracao-spring-boot-supabase-auth-rls.md)) e concede `SELECT / INSERT / UPDATE` em `notificacao` aos usuários envolvidos no agendamento, mas sem esclarecer se a inserção é manual ou disparada pelo sistema nem formalizar RFs de login e leitura.
 * [UC-001](../casos-de-uso/uc-001-realizar-agendamento.md) e [UC-013](../casos-de-uso/uc-013-gerenciar-status-agendamento.md) — confirmam disparo automático de notificações na criação, conclusão e cancelamento de agendamento; permanece em aberto o envio manual de mensagens, a leitura de notificações e a eventual notificação de avaliações ([PEN-016](./pen-016-terminologia-status-realizado-notificacao-avaliacao-e-filtros-favoritos.md)).
+* **Atualização parcial via contratos REST ([AuthController](../fontes/contrato-auth-controller.md) e [NotificacaoController](../fontes/contrato-notificacao-controller.md)):**
+  * Foram formalizados [RF-026](../requisitos/rf-026-autenticacao-gestao-sessao.md) (login e logout) e [RF-027](../requisitos/rf-027-consultar-marcar-leitura-notificacoes.md) (listagem paginada/filtrada e marcação `lida: true`).
+  * `NotificacaoController` não possui endpoint `POST` para envio manual entre cliente e lava-jato, reforçando disparo automático pelo servidor.
+  * Permanecem ausentes endpoints para renovação de token (`refresh`) e recuperação de senha ([PEN-024](./pen-024-lacunas-endpoints-requisitos-contratos-api.md)).
 
 # Opções
 

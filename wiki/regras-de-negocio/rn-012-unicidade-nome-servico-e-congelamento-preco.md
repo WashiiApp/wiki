@@ -10,6 +10,7 @@ generated: { by: gemini/gemini-4, at: 2026-12-09T22:15:00-03:00 }
 verified: []
 sources:
   - { id: uc06, resource: /fontes/uc06-gerenciar-servicos.md, title: Caso de Uso UC06 - Gerenciar Serviços }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Regra
@@ -22,7 +23,7 @@ Quando um [Lava-jato](../atores/lava-jato.md) cadastrar ou editar um [Serviço](
 
 # Exceções
 
-* Nenhuma exceção registrada na fonte.
+* Nenhuma exceção registrada na fonte original; contudo, no contrato REST `LavaJatoController`, enquanto `PUT .../servicos/{servicoId}` confirma a unicidade de nome por estabelecimento (`409 Conflict`), `POST .../servicos` cria o serviço apenas com `categoriaServicoId`, `nome` e `descricao`, deixando os preços/durações por categoria para chamadas posteriores em `POST .../precos` ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md)).[^contrato-lava-jato-controller] (localização: seção Serviços e Preços por categoria)
 
 # Entidades afetadas
 
@@ -36,3 +37,4 @@ Quando um [Lava-jato](../atores/lava-jato.md) cadastrar ou editar um [Serviço](
 * Aplicada em [UC-006](../casos-de-uso/uc-006-gerenciar-servicos.md).
 
 [^uc06]: [Caso de Uso UC06 - Gerenciar Serviços](../fontes/uc06-gerenciar-servicos.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)

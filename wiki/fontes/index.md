@@ -1,5 +1,12 @@
 # fontes
 
+* [Contrato de API - AgendamentoController](contrato-agendamento-controller.md) - Especificação dos endpoints REST para criação, consulta, filtragem, cancelamento e atualização de status dos agendamentos.
+* [Contrato de API - AuthController](contrato-auth-controller.md) - Especificação dos endpoints REST de cadastro de clientes e lava-jatos, login e logout no backend do Washii.
+* [Contrato de API - CategoriaServicoController](contrato-categoria-servico-controller.md) - Especificação do endpoint REST público para consulta das categorias de serviço disponíveis no Washii.
+* [Contrato de API - CategoriaVeiculoController](contrato-categoria-veiculo-controller.md) - Especificação do endpoint REST público para consulta das categorias de veículo disponíveis no Washii.
+* [Contrato de API - ClienteController](contrato-cliente-controller.md) - Especificação dos endpoints REST para consulta e atualização de perfil, foto de perfil e gerenciamento de veículos do cliente.
+* [Contrato de API - LavaJatoController](contrato-lava-jato-controller.md) - Especificação dos endpoints REST de busca por proximidade, dados cadastrais, expediente, serviços, avaliações, preços por categoria e horários disponíveis.
+* [Contrato de API - NotificacaoController](contrato-notificacao-controller.md) - Especificação dos endpoints REST para consulta paginada ou filtrada de notificações de clientes e lava-jatos e marcação de leitura.
 * [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](diagrama-mer.md) - Documentação visual em BRMW do Modelo Conceitual e do Modelo Lógico do banco de dados do sistema Washii.
 * [Estratégia de Cache Aside do sistema Washii](estrategia-cache-aside.md) - Relato técnico da implementação híbrida de Cache Aside com Redis, Caffeine, serialização Jackson 3 e fallback automático ao banco de dados.
 * [Minimundo do sistema Washii](minimundo.md) - Descrição narrativa do domínio, atores, entidades, relacionamentos e regras principais do sistema Washii.

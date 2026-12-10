@@ -10,6 +10,9 @@ generated: { by: gemini/gemini-4, at: 2026-12-09T21:55:00-03:00 }
 verified: []
 sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-categoria-servico-controller, resource: /fontes/contrato-categoria-servico-controller.md, title: Contrato de API - CategoriaServicoController }
+  - { id: contrato-categoria-veiculo-controller, resource: /fontes/contrato-categoria-veiculo-controller.md, title: Contrato de API - CategoriaVeiculoController }
 ---
 
 # Regra
@@ -18,6 +21,7 @@ Quando um usuário não autenticado ([Visitante](../atores/visitante.md), papel 
 
 # Exceções
 
+* **Contradições e lacunas nos contratos REST:** Na configuração atual da API, rotas privadas de escrita em `LavaJatoController` e todas as rotas de `NotificacaoController` também ficaram públicas quando não há token Bearer ([PEN-022](../pendencias/pen-022-seguranca-rotas-publicas-avaliacao-sem-token-erros-http.md)), enquanto as rotas `GET /lavajatos/{id}`, `GET /lavajatos/proximos`, `GET /lavajatos/{id}/expedientes`, `GET .../servicos`, `GET .../precos`, `GET .../avaliacoes`, `GET .../horarios-disponiveis`, `GET /categorias-servicos` e `GET /categorias-veiculos` confirmam o acesso público previsto nesta regra.[^contrato-lava-jato-controller] [^contrato-categoria-servico-controller] [^contrato-categoria-veiculo-controller]
 * **Lacunas relacionadas:** Não está explícito se `lava_jato` deve ocultar estabelecimentos inativos (`ativo = false`) na leitura pública nem como o proprietário ou o histórico de agendamentos consultam serviços com `ativo = false` ([PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md), [PEN-007](../pendencias/pen-007-relacao-status-ativo-soft-delete.md)).
 
 # Entidades afetadas
@@ -33,3 +37,6 @@ Quando um usuário não autenticado ([Visitante](../atores/visitante.md), papel 
 * Rege [RNF-002](../requisitos/rnf-002-seguranca-rls.md), [RNF-006](../requisitos/rnf-006-controle-privilegios-grant-revoke.md), [RF-020](../requisitos/rf-020-pesquisa-lava-jatos-localidade-proximidade.md), [RF-021](../requisitos/rf-021-pesquisa-servicos-categorias.md) e [RF-025](../requisitos/rf-025-exibicao-horarios-disponiveis.md).
 
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)
+[^contrato-categoria-servico-controller]: [Contrato de API - CategoriaServicoController](../fontes/contrato-categoria-servico-controller.md)
+[^contrato-categoria-veiculo-controller]: [Contrato de API - CategoriaVeiculoController](../fontes/contrato-categoria-veiculo-controller.md)

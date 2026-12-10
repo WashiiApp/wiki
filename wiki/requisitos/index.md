@@ -25,6 +25,9 @@
 * [RF-023 Integrar mapas e geolocalização para rotas](rf-023-integracao-mapas-geolocalizacao.md) - O sistema deve integrar-se a serviço de mapas e geolocalização para exibir o lava-jato e traçar rotas até o estabelecimento.
 * [RF-024 Disponibilizar painel gerencial de relatórios operacionais](rf-024-painel-gerencial-relatorios-lava-jato.md) - O sistema deve disponibilizar um painel gerencial de relatórios operacionais para os estabelecimentos do tipo lava-jato.
 * [RF-025 Exibir apenas horários disponíveis do lava-jato](rf-025-exibicao-horarios-disponiveis.md) - O sistema deve exibir ao cliente apenas os horários disponíveis de um lava-jato específico.
+* [RF-026 Autenticar usuários e gerenciar sessão](rf-026-autenticacao-gestao-sessao.md) - O sistema deve permitir que usuários cadastrados realizem login com e-mail e senha e encerrem a sessão via logout autenticado.
+* [RF-027 Consultar notificações e marcar como lidas](rf-027-consultar-marcar-leitura-notificacoes.md) - Clientes e Lava-jatos devem poder listar suas notificações com filtro por leitura e paginação e marcá-las como lidas.
+* [RF-028 Atualizar dados cadastrais, foto de perfil e conta](rf-028-atualizacao-cadastral-foto-perfil-conta.md) - Clientes e Lava-jatos devem poder consultar e atualizar seus dados cadastrais e enviar foto de perfil, além de o Lava-jato poder excluir sua conta.
 * [RNF-001 Implementar backend em Spring Boot](rnf-001-backend-spring-boot.md) - O sistema backend deve ser desenvolvido utilizando o framework Spring Boot.
 * [RNF-002 Proteger acesso a dados com Row Level Security](rnf-002-seguranca-rls.md) - O acesso aos dados no banco deve ser protegido por políticas de segurança a nível de linha (Row Level Security - RLS).
 * [RNF-003 Utilizar banco de dados PostgreSQL](rnf-003-banco-postgresql.md) - O sistema deve utilizar um banco de dados relacional PostgreSQL.

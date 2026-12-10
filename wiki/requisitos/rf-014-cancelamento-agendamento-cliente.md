@@ -11,6 +11,7 @@ generated: { by: gemini/gemini-4, at: 2026-12-09T21:20:00-03:00 }
 verified: []
 sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
 ---
 
 # Descrição
@@ -20,11 +21,12 @@ O sistema deve permitir que o [Cliente](../atores/cliente.md) cancele um [Agenda
 # Critérios de aceitação
 
 * A transição para o status `cancelado` pode ser executada pelo cliente conforme [RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md).
-* A existência de prazo mínimo de antecedência ou restrição por status atual consta em [PEN-008](../pendencias/pen-008-politica-cancelamento-tempo-real.md).
+* O contrato `PATCH /agendamentos/{agendamentoId}/cancelar` confirma que não há corpo de requisição (sem motivo de cancelamento, [PEN-014](../pendencias/pen-014-divergencias-campos-veiculo-servico-e-exclusao-fisica.md)), valida titularidade do cliente autenticado e permite o cancelamento exclusivamente quando o agendamento está com status `AGENDADO` (`409 Conflict` caso esteja `CONCLUIDO` ou em outro estado, sem prazo mínimo de antecedência em [PEN-008](../pendencias/pen-008-politica-cancelamento-tempo-real.md)).[^contrato-agendamento-controller] (localização: seção Alteração de estado)
 
 # Rastreabilidade
 
-* Regido por [RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md).
+* Regido por [RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md) e [RN-010](../regras-de-negocio/rn-010-isolamento-transacional-cliente-lava-jato.md).
 * Envolve as entidades [Agendamento](../entidades/agendamento.md) e [Cliente](../entidades/cliente.md).
 
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
+[^contrato-agendamento-controller]: [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md)

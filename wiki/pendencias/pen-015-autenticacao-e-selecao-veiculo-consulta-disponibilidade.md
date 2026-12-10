@@ -11,6 +11,7 @@ sources:
   - { id: uc10, resource: /fontes/uc10-consultar-disponibilidade.md, title: Caso de Uso UC10 - Consultar Disponibilidade }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Pergunta
@@ -23,6 +24,7 @@ sources:
 * [UC-010](../casos-de-uso/uc-010-consultar-disponibilidade.md) (Seção 3 pré-condição 1 e Seção 5 passos 3 e 4) — exige cliente cadastrado e autenticado, e passa direto da seleção de serviços ao cálculo de duração total sem escolher veículo/categoria.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2, subseção ANON e tabela RESUMO; Seção 3.B) — concede `SELECT` público (`anon`) em `disponibilidade` e `categoria_veiculo_servico`, mas bloqueia `anon` em `agendamento`.
 * [RN-002](../regras-de-negocio/rn-002-customizacao-servicos-por-veiculo.md) e [RF-011](../requisitos/rf-011-calculo-preco-duracao-agendamento.md) — condicionam duração do serviço à categoria do veículo.
+* **Evidência nos contratos REST ([LavaJatoController](../fontes/contrato-lava-jato-controller.md)):** `GET /lavajatos/{id}/horarios-disponiveis` confirma acesso público (sem necessidade de autenticação) e exige o parâmetro `categoriaVeiculoId` (UUID) junto com `servicoIds`, respondendo na API às duas questões desta pendência (aguardando apenas alinhamento formal com `UC10`).
 
 # Opções
 

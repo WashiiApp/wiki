@@ -12,6 +12,9 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
 ---
 
 # Descrição
@@ -19,6 +22,8 @@ sources:
 Entidade que representa cada telefone de contato cadastrado para um [Usuário](./usuario.md). Enquanto o minimundo e [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md) descrevem "um ou mais telefones" como informação básica do usuário,[^minimundo] [^requisitos] (localização: minimundo parágrafo 2; tabela RF, linha RF02) o documento de segurança e os diagramas MER explicitam a normalização nas tabelas `telefone` e `usuario_telefone` (com `DDD`/`ddd` e `numero`).[^seguranca] [^diagrama-mer] (localização: segurança Seção 2 e Seção 3.E; Modelo Conceitual e Modelo Lógico BRMW)
 
 Sob o controle de acesso ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md), [RNF-002](../requisitos/rnf-002-seguranca-rls.md) e [RNF-006](../requisitos/rnf-006-controle-privilegios-grant-revoke.md)), `telefone` e `usuario_telefone` não possuem acesso para `anon` e permitem `SELECT`, `INSERT`, `UPDATE` e `DELETE` ([Hard delete](../glossario/hard-delete.md)) apenas ao usuário proprietário (`id_usuario = auth.uid()`).[^seguranca] (localização: Seção 2, subseção 3; Seção 3.E) A adoção de exclusão física em contraste com [RNF-005](../requisitos/rnf-005-soft-delete.md) está registrada em [PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md), e a marcação tripla de `PK` (`id`, `id_usuario`, `id_telefone`) em `usuario_telefone` no modelo lógico consta em [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md).
+
+**Contradição nos contratos REST:** Nos contratos de `AuthController`, `ClienteController` e `LavaJatoController`, não existem endpoints para gerenciar múltiplos telefones nem separação entre `ddd` e `numero`: o cadastro inicial (`POST /auth/register/*`) não recebe telefone, e `GET /clientes/{id}`, `PUT /clientes/{id}` e `PUT /lavajatos/{id}` expõem apenas um campo textual único `telefone` ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md)).[^contrato-auth-controller] [^contrato-cliente-controller] [^contrato-lava-jato-controller] (localização: `AuthController`; `ClienteController` seção Perfil; `LavaJatoController` `PUT /lavajatos/{id}`)
 
 # Atributos
 
@@ -36,3 +41,6 @@ Sob o controle de acesso ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)
+[^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)
+[^contrato-auth-controller]: [Contrato de API - AuthController](../fontes/contrato-auth-controller.md)
