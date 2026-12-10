@@ -1,0 +1,14 @@
+name: lint-wiki
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Lint da wiki
+        run: python tools/lint.py
+      - name: CLAUDE.md e GEMINI.md em sincronia com a base
+        run: python tools/gerar_esquemas.py && git diff --exit-code CLAUDE.md GEMINI.md
