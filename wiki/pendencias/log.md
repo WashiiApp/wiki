@@ -1,5 +1,8 @@
 # Log de pendencias
 
+## 2026-12-10
+* **Ingest**: Abertas 2 pendências ([PEN-020](pen-020-invalidacao-cache-ttls-e-compatibilidade-rls.md) e [PEN-021](pen-021-omissao-notificacao-caffeine-distribuido-jackson3.md)) decorrentes da ingestão de [Estratégia de Cache Aside](../fontes/estrategia-cache-aside.md).
+
 ## 2026-12-09
 * **Ingest**: Abertas 3 pendências ([PEN-017](pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md) a [PEN-019](pen-019-divergencias-cardinalidade-conceitual-logico.md)) e atualizadas [PEN-001](pen-001-status-em-andamento-agendamento.md), [PEN-005](pen-005-escala-avaliacao-obrigatoriedade-cadastros.md), [PEN-011](pen-011-integracao-spring-boot-supabase-auth-rls.md) e [PEN-014](pen-014-divergencias-campos-veiculo-servico-e-exclusao-fisica.md) decorrentes da ingestão dos [Diagramas MER](../fontes/diagrama-mer.md).
 * **Ingest**: Abertas 4 pendências ([PEN-013](pen-013-referencias-incorretas-rn-e-limite-periodo-relatorios.md) a [PEN-016](pen-016-terminologia-status-realizado-notificacao-avaliacao-e-filtros-favoritos.md)) e atualizadas [PEN-001](pen-001-status-em-andamento-agendamento.md), [PEN-002](pen-002-sobreposicao-horarios-expediente.md), [PEN-003](pen-003-escopo-painel-gerencial-relatorios.md), [PEN-005](pen-005-escala-avaliacao-obrigatoriedade-cadastros.md), [PEN-006](pen-006-notificacoes-automaticas-manuais-autenticacao.md), [PEN-007](pen-007-relacao-status-ativo-soft-delete.md) e [PEN-012](pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md) decorrentes da ingestão de UC01, UC05, UC06, UC10, UC13, UC15, UC17 e UC19.
