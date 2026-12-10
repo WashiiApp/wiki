@@ -4,3 +4,11 @@
 * [Regras de Negócio do sistema Washii](regras-de-negocio.md) - Especificação das sete regras de negócio (RN01 a RN07) sobre capacidade, serviços, expediente, ciclo de vida, veículos, unicidade e avaliações.
 * [Requisitos do sistema Washii](requisitos.md) - Especificação de 25 Requisitos Funcionais (RF01 a RF25) e 5 Requisitos Não Funcionais (RNF01 a RNF05) do sistema Washii.
 * [Segurança e Controle de Acesso do sistema Washii](seguranca.md) - Especificação da arquitetura de segurança no banco PostgreSQL com GRANT/REVOKE e Row Level Security (RLS) via Supabase Auth.
+* [Caso de Uso UC01 - Realizar Agendamento](uc01-realizar-agendamento.md) - Especificação do caso de uso UC01 descrevendo o fluxo pelo qual um Cliente efetua um agendamento no Washii.
+* [Caso de Uso UC05 - Gerenciar Veículos](uc05-gerenciar-veiculos.md) - Especificação do caso de uso UC05 detalhando o gerenciamento de veículos vinculados à conta do Cliente.
+* [Caso de Uso UC06 - Gerenciar Serviços](uc06-gerenciar-servicos.md) - Especificação do caso de uso UC06 detalhando o gerenciamento do catálogo de serviços e preços/durações por categoria pelo Lava-jato.
+* [Caso de Uso UC10 - Consultar Disponibilidade](uc10-consultar-disponibilidade.md) - Especificação do caso de uso UC10 detalhando a consulta de dias e horários disponíveis pelo Cliente.
+* [Caso de Uso UC13 - Gerenciar Status do Agendamento](uc13-gerenciar-status-agendamento.md) - Especificação do caso de uso UC13 detalhando a conclusão e o cancelamento de agendamentos pelo Lava-jato.
+* [Caso de Uso UC15 - Consultar Agendamentos do Dia](uc15-consultar-agendamentos-do-dia.md) - Especificação do caso de uso UC15 detalhando a consulta cronológica dos agendamentos do dia pelo Lava-jato.
+* [Caso de Uso UC17 - Avaliar Serviço Realizado](uc17-avaliar-servico-realizado.md) - Especificação do caso de uso UC17 detalhando o envio de avaliação de serviço realizado pelo Cliente.
+* [Caso de Uso UC19 - Gerar Relatórios Operacionais](uc19-gerar-relatorios-operacionais.md) - Especificação do caso de uso UC19 detalhando filtros, indicadores, exportação e favoritos de relatórios pelo Lava-jato.

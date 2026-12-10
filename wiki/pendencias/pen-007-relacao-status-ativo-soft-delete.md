@@ -12,6 +12,9 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: uc01, resource: /fontes/uc01-realizar-agendamento.md, title: Caso de Uso UC01 - Realizar Agendamento }
+  - { id: uc06, resource: /fontes/uc06-gerenciar-servicos.md, title: Caso de Uso UC06 - Gerenciar Serviços }
+  - { id: uc10, resource: /fontes/uc10-consultar-disponibilidade.md, title: Caso de Uso UC10 - Consultar Disponibilidade }
 ---
 
 # Pergunta
@@ -25,6 +28,7 @@ sources:
 * [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-007](../requisitos/rf-007-dados-veiculo.md) e [RF-008](../requisitos/rf-008-gerenciamento-servicos-lava-jato.md) — definem `status ativo (true/false)`.
 * [RN-005](../regras-de-negocio/rn-005-validacao-veiculo-ativo.md) — diferencia explicitamente "status alterado para inativo" de "excluídos da conta".
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2 e Seção 3.A/3.B) — filtra `servico` por `ativo = true` na leitura pública, mas não aplica filtro análogo em `lava_jato` ([PEN-012](./pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md)) e habilita [Hard delete](../glossario/hard-delete.md) em cinco tabelas ([PEN-010](./pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md)).
+* [UC-001](../casos-de-uso/uc-001-realizar-agendamento.md), [UC-006](../casos-de-uso/uc-006-gerenciar-servicos.md) e [UC-010](../casos-de-uso/uc-010-consultar-disponibilidade.md) — exigem lava-jato com cadastro ativo e serviços ativos nas pré-condições de consulta/agendamento e confirmam que serviços inativos somem da pesquisa pública mas permanecem visíveis ao dono e no histórico.
 
 # Opções
 

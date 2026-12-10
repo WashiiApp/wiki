@@ -11,6 +11,8 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: uc05, resource: /fontes/uc05-gerenciar-veiculos.md, title: Caso de Uso UC05 - Gerenciar Veículos }
+  - { id: uc17, resource: /fontes/uc17-avaliar-servico-realizado.md, title: Caso de Uso UC17 - Avaliar Serviço Realizado }
 ---
 
 # Pergunta
@@ -23,6 +25,8 @@ sources:
 # Onde surgiu
 
 * [Minimundo](../fontes/minimundo.md) (parágrafos 2, 3, 4 e 5) e [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-004](../requisitos/rf-004-cadastro-dias-expediente.md), [RF-007](../requisitos/rf-007-dados-veiculo.md), [RF-018](../requisitos/rf-018-avaliacao-servicos-cliente.md).
+* [UC-005](../casos-de-uso/uc-005-gerenciar-veiculos.md) (`EX02`) — confirma impedimento de placa duplicada ("Este veículo já está cadastrado no sistema"), ainda sem explicitar formato ou se a unicidade é global ou por cliente.
+* [UC-017](../casos-de-uso/uc-017-avaliar-servico-realizado.md) (Seção 5 passo 6) — menciona "conforme a escala definida pelo sistema", mantendo em aberto a definição da escala da nota.
 
 # Opções
 

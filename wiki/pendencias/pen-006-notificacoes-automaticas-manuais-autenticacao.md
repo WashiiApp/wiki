@@ -12,6 +12,8 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: uc01, resource: /fontes/uc01-realizar-agendamento.md, title: Caso de Uso UC01 - Realizar Agendamento }
+  - { id: uc13, resource: /fontes/uc13-gerenciar-status-agendamento.md, title: Caso de Uso UC13 - Gerenciar Status do Agendamento }
 ---
 
 # Pergunta
@@ -25,6 +27,7 @@ sources:
 * [RF-019](../requisitos/rf-019-geracao-notificacoes-agendamento.md) — prevê apenas geração de notificações, sem listar visualização ou marcação de leitura.
 * [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) — exige "clientes autenticados", sem RF correspondente de login/autenticação em `requisitos.md`.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2 e Seção 3.D) — define autenticação via Supabase Auth ([RNF-007](../requisitos/rnf-007-autenticacao-supabase-auth.md), gerando [PEN-011](./pen-011-integracao-spring-boot-supabase-auth-rls.md)) e concede `SELECT / INSERT / UPDATE` em `notificacao` aos usuários envolvidos no agendamento, mas sem esclarecer se a inserção é manual ou disparada pelo sistema nem formalizar RFs de login e leitura.
+* [UC-001](../casos-de-uso/uc-001-realizar-agendamento.md) e [UC-013](../casos-de-uso/uc-013-gerenciar-status-agendamento.md) — confirmam disparo automático de notificações na criação, conclusão e cancelamento de agendamento; permanece em aberto o envio manual de mensagens, a leitura de notificações e a eventual notificação de avaliações ([PEN-016](./pen-016-terminologia-status-realizado-notificacao-avaliacao-e-filtros-favoritos.md)).
 
 # Opções
 

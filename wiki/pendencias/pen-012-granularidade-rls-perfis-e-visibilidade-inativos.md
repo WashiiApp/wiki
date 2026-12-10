@@ -11,6 +11,7 @@ sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: uc06, resource: /fontes/uc06-gerenciar-servicos.md, title: Caso de Uso UC06 - Gerenciar Serviços }
 ---
 
 # Pergunta
@@ -24,6 +25,7 @@ sources:
 
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 3, exemplo SQL e subseções A, B e D) — define `SELECT / INSERT / UPDATE` para cliente e lava-jato em `agendamento`, `SELECT / INSERT / UPDATE / DELETE` em `agendamento_servico`, `SELECT` público em `lava_jato` sem menção a `ativo = true` e `SELECT` público em `servico` apenas para `ativo = true`.
 * [RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md), [RF-008](../requisitos/rf-008-gerenciamento-servicos-lava-jato.md), [RF-010](../requisitos/rf-010-solicitacao-agendamento.md), [RF-014](../requisitos/rf-014-cancelamento-agendamento-cliente.md), [RF-015](../requisitos/rf-015-alteracao-status-agendamento-lava-jato.md) e [RF-016](../requisitos/rf-016-historico-agendamentos-filtro-status.md) — estabelecem papéis distintos por operação e acesso contínuo ao histórico.
+* **Confirmação funcional via [UC-006](../casos-de-uso/uc-006-gerenciar-servicos.md) (`FA03` e Pós-condições):** Determina explicitamente que serviços desativados continuam visíveis para o próprio lava-jato na área de gerenciamento e nos agendamentos já vinculados, confirmando a necessidade de ampliar a política `SELECT` de `servico` além de `ativo = true`.
 
 # Opções
 

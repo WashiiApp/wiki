@@ -11,6 +11,7 @@ sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: uc10, resource: /fontes/uc10-consultar-disponibilidade.md, title: Caso de Uso UC10 - Consultar Disponibilidade }
 ---
 
 # Pergunta
@@ -25,6 +26,7 @@ sources:
 * [RN-003](../regras-de-negocio/rn-003-restricao-horario-expediente.md) — restringe agendamentos ao horário de início e término do expediente.
 * [RF-011](../requisitos/rf-011-calculo-preco-duracao-agendamento.md) — calcula `duração total`.
 * [RF-025](../requisitos/rf-025-exibicao-horarios-disponiveis.md) — exibe apenas horários disponíveis ao cliente.
+* **Atualização parcial via [UC-010](../casos-de-uso/uc-010-consultar-disponibilidade.md):** `EX02` e `EX04` confirmam explicitamente que a duração total deve caber antes do encerramento do expediente e que a capacidade simultânea é verificada durante todo o intervalo completo necessário (respondendo aos itens 1 e 2); permanece em aberto apenas a granularidade dos slots (item 3).
 
 # Opções
 
