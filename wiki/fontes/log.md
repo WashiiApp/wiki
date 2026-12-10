@@ -1,6 +1,7 @@
 # Log de fontes
 
 ## 2026-12-09
+* **Ingest**: Registrada a fonte [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](diagrama-mer.md) (`raw/diagrama-mer.md` e imagens em `raw/assets/`).
 * **Ingest**: Registradas 8 fontes de casos de uso: [UC01](uc01-realizar-agendamento.md), [UC05](uc05-gerenciar-veiculos.md), [UC06](uc06-gerenciar-servicos.md), [UC10](uc10-consultar-disponibilidade.md), [UC13](uc13-gerenciar-status-agendamento.md), [UC15](uc15-consultar-agendamentos-do-dia.md), [UC17](uc17-avaliar-servico-realizado.md) e [UC19](uc19-gerar-relatorios-operacionais.md).
 * **Ingest**: Registrada a fonte [Segurança e Controle de Acesso do sistema Washii](seguranca.md) (`raw/seguranca.md`).
 * **Ingest**: Registradas as fontes [Minimundo do sistema Washii](minimundo.md), [Regras de Negócio do sistema Washii](regras-de-negocio.md) e [Requisitos do sistema Washii](requisitos.md).

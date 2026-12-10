@@ -12,37 +12,39 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
 ---
 
 # Descrição
 
 Especialização de [Usuário](./usuario.md) que representa o estabelecimento prestador de serviços de lava-jato no sistema Washii.[^minimundo] (localização: parágrafos 2 e 3)
 
-No banco PostgreSQL (tabela `lava_jato`), a leitura (`SELECT`) é pública (`anon` e `authenticated`, [RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)) para busca de estabelecimentos na plataforma, enquanto `INSERT` e `UPDATE` são restritos exclusivamente ao dono do estabelecimento (`id = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.A) A eventual filtragem de estabelecimentos inativos na vitrine está registrada em [PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md).
+No banco PostgreSQL (tabela `lava_jato`), a leitura (`SELECT`) é pública (`anon` e `authenticated`, [RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)) para busca de estabelecimentos na plataforma, enquanto `INSERT` e `UPDATE` são restritos exclusivamente ao dono do estabelecimento (`id = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.A) A eventual filtragem de estabelecimentos inativos na vitrine está registrada em [PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md). Nos diagramas MER, `id` aparece como `PK, FK INT` (divergindo de `UUID`/`auth.uid()`), `coordenadas` figura como um único `INT` em vez de `latitude`/`longitude` ([PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)) e `cep` consta apenas no modelo lógico ([PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico)
 
 # Atributos
 
 | Nome | Descrição | Obrigatório? | Origem |
 |---|---|---|---|
-| CNPJ | Cadastro Nacional da Pessoa Jurídica, validado matematicamente e único no sistema ([RN-006](../regras-de-negocio/rn-006-unicidade-validacao-estabelecimento.md)). | Sim | explicita |
-| razão social | Nome empresarial oficial registrado do estabelecimento. | Sim | explicita |
-| nome fantasia | Nome comercial pelo qual o estabelecimento é conhecido. | Sim | explicita |
-| capacidade de atendimento simultâneo | Limite máximo de atendimentos simultâneos suportados pelo estabelecimento ([RN-001](../regras-de-negocio/rn-001-validacao-capacidade-simultanea.md)). | Sim | explicita |
-| logradouro | Rua, avenida ou logradouro do endereço completo. | Sim | explicita |
-| número | Número do imóvel no logradouro. | Sim | explicita |
-| bairro | Bairro do endereço completo. | Sim | explicita |
-| CEP | Código de Endereçamento Postal do estabelecimento. | Sim | explicita |
-| latitude | Coordenada geográfica de latitude para localização e rotas ([RF-023](../requisitos/rf-023-integracao-mapas-geolocalizacao.md)). | Sim | explicita |
-| longitude | Coordenada geográfica de longitude para localização e rotas ([RF-023](../requisitos/rf-023-integracao-mapas-geolocalizacao.md)). | Sim | explicita |
+| id | Identificador herdado de [Usuário](./usuario.md) (`PK, FK INT` no modelo lógico; `UUID`/`auth.uid()` em segurança; ver [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).[^diagrama-mer] [^seguranca] | Sim | explicita |
+| CNPJ | Cadastro Nacional da Pessoa Jurídica (`cnpj VARCHAR` no modelo lógico), validado matematicamente e único no sistema ([RN-006](../regras-de-negocio/rn-006-unicidade-validacao-estabelecimento.md)). | Sim | explicita |
+| razão social | Nome empresarial oficial registrado do estabelecimento (`razao_social VARCHAR` no modelo lógico). | Sim | explicita |
+| nome fantasia | Nome comercial pelo qual o estabelecimento é conhecido (`nome_fantasia VARCHAR` no modelo lógico). | Sim | explicita |
+| capacidade de atendimento simultâneo | Limite máximo de atendimentos simultâneos suportados pelo estabelecimento (`fluxo_simultaneo INT` nos diagramas MER; [RN-001](../regras-de-negocio/rn-001-validacao-capacidade-simultanea.md)).[^diagrama-mer] | Sim | explicita |
+| logradouro | Rua, avenida ou logradouro do endereço completo (`logradouro VARCHAR` no modelo lógico). | Sim | explicita |
+| número | Número do imóvel no logradouro (`numero VARCHAR` no modelo lógico). | Sim | explicita |
+| bairro | Bairro do endereço completo (`bairro VARCHAR` no modelo lógico). | Sim | explicita |
+| CEP | Código de Endereçamento Postal do estabelecimento (`cep VARCHAR` no modelo lógico; ausente no modelo conceitual, ver [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)). | Sim | explicita |
+| latitude / longitude (coordenadas) | Coordenadas geográficas para localização e rotas ([RF-023](../requisitos/rf-023-integracao-mapas-geolocalizacao.md)); nos diagramas MER constam como atributo singular `coordenada` (conceitual) e coluna `coordenadas INT` (lógico) — ver [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md).[^diagrama-mer] | Sim | explicita |
 
 # Relacionamentos
 
-* Um(a) Lava-jato é uma especialização de [Usuário](./usuario.md) (cardinalidade: 1 para 1).[^minimundo] (localização: parágrafo 2)
-* Um(a) Lava-jato possui [Dia de Expediente](./dia-de-expediente.md) (cardinalidade: 1 para 1..N).[^minimundo] (localização: parágrafo 3)
-* Um(a) Lava-jato oferece [Serviço](./servico.md) (cardinalidade: 1 para 1..N).[^minimundo] (localização: parágrafo 5)
-* Um(a) Lava-jato atende [Agendamento](./agendamento.md) (cardinalidade: 1 para 0..N, derivada dos serviços contratados e da validação de capacidade em [RN-001](../regras-de-negocio/rn-001-validacao-capacidade-simultanea.md)).[^minimundo] [^regras-de-negocio] (localização: minimundo parágrafo 6; RN01)
+* Um(a) Lava-jato é uma especialização total e disjunta de [Usuário](./usuario.md) (cardinalidade: 1 para 1).[^minimundo] [^diagrama-mer] (localização: minimundo parágrafo 2; Modelo Conceitual BRMW)
+* Um(a) Lava-jato possui [Dia de Expediente](./dia-de-expediente.md) (`disponibilidade`) (cardinalidade: `1` para `1..N` no minimundo e no modelo conceitual `opera`; `1` para `0..N` no modelo lógico — ver [PEN-019](../pendencias/pen-019-divergencias-cardinalidade-conceitual-logico.md)).[^minimundo] [^diagrama-mer] (localização: minimundo parágrafo 3; Modelo Conceitual e Lógico BRMW)
+* Um(a) Lava-jato oferece [Serviço](./servico.md) (cardinalidade: `1` para `1..N` no minimundo; `1` para `0..N` nos modelos conceitual `oferece` e lógico — ver [PEN-019](../pendencias/pen-019-divergencias-cardinalidade-conceitual-logico.md)).[^minimundo] [^diagrama-mer] (localização: minimundo parágrafo 5; Modelo Conceitual e Lógico BRMW)
+* Um(a) Lava-jato atende [Agendamento](./agendamento.md) (cardinalidade derivada `1` para `0..N` via [RN-001](../regras-de-negocio/rn-001-validacao-capacidade-simultanea.md) e [RF-025](../requisitos/rf-025-exibicao-horarios-disponiveis.md); nos diagramas MER não há FK direta em `agendamento`, ocorrendo o vínculo apenas indiretamente via [Serviço](./servico.md) e `agendamento_servico` — ver [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)).[^regras-de-negocio] [^requisitos] [^diagrama-mer] (localização: RN01; tabela RF, linha RF25; Modelo Conceitual e Lógico BRMW)
 
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
+[^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)

@@ -14,6 +14,7 @@ sources:
   - { id: uc13, resource: /fontes/uc13-gerenciar-status-agendamento.md, title: Caso de Uso UC13 - Gerenciar Status do Agendamento }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
 ---
 
 # Pergunta
@@ -29,6 +30,7 @@ sources:
 * [UC-005](../casos-de-uso/uc-005-gerenciar-veiculos.md) (Seção 5 passo 8) — cita "placa, modelo, cor e categoria", omitindo `marca`.
 * [UC-006](../casos-de-uso/uc-006-gerenciar-servicos.md) (`EX01` e `EX04`) — lista apenas nome/categoria como obrigatórios e trata tentativa de exclusão física condicionada a agendamentos ativos.
 * [UC-013](../casos-de-uso/uc-013-gerenciar-status-agendamento.md) (`FA01` passo 2) — solicita opcionalmente um "motivo do cancelamento".
+* [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — confirmam `marca` e `id_categoria_veiculo` em [Veículo](../entidades/veiculo.md) e `descricao` em [Serviço](../entidades/servico.md), e não incluem `motivo_cancelamento` em [Agendamento](../entidades/agendamento.md).
 
 # Opções
 

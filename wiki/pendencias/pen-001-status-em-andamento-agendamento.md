@@ -14,6 +14,7 @@ sources:
   - { id: uc13, resource: /fontes/uc13-gerenciar-status-agendamento.md, title: Caso de Uso UC13 - Gerenciar Status do Agendamento }
   - { id: uc15, resource: /fontes/uc15-consultar-agendamentos-do-dia.md, title: Caso de Uso UC15 - Consultar Agendamentos do Dia }
   - { id: uc17, resource: /fontes/uc17-avaliar-servico-realizado.md, title: Caso de Uso UC17 - Avaliar Serviço Realizado }
+  - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
 ---
 
 # Pergunta
@@ -28,6 +29,7 @@ O status `em andamento` faz parte oficialmente do ciclo de vida do [Agendamento]
 * [RF-015](../requisitos/rf-015-alteracao-status-agendamento-lava-jato.md) — permite que o lava-jato altere o status para `em andamento`, `concluído` ou `cancelado`.
 * [RN-005](../regras-de-negocio/rn-005-validacao-veiculo-ativo.md) — bloqueia inativação/exclusão de veículo apenas quando possui agendamento `agendado`.
 * [UC-013](../casos-de-uso/uc-013-gerenciar-status-agendamento.md) e [UC-015](../casos-de-uso/uc-015-consultar-agendamentos-do-dia.md) — reforçam apenas os três estados (`agendado`, `concluído` e `cancelado`), omitindo `em andamento`. Além disso, [UC-017](../casos-de-uso/uc-017-avaliar-servico-realizado.md) emprega os termos `"realizado"` e `"pendentes"` (ver [PEN-016](./pen-016-terminologia-status-realizado-notificacao-avaliacao-e-filtros-favoritos.md)).
+* [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — declaram explicitamente `Enum (agendado, concluído ou cancelado)` para `status_agendamento`, omitindo `em andamento`.
 
 # Opções
 

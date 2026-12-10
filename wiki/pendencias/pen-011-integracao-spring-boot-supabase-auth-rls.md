@@ -10,6 +10,7 @@ verified: []
 sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
 ---
 
 # Pergunta
@@ -23,6 +24,7 @@ sources:
 * [RNF-001](../requisitos/rnf-001-backend-spring-boot.md) e [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md) (`requisitos.md`) — especificam backend em Spring Boot e atributo `senha` no cadastro básico de usuário.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2 e Seção 3) — especifica usuários logados via Supabase Auth (`anon` e `authenticated`), identificação por `auth.uid()` (UUID) e exige `authenticated` para `INSERT` em `usuario`, `cliente` e `lava_jato`.
 * [PEN-006](./pen-006-notificacoes-automaticas-manuais-autenticacao.md) — já apontava a ausência de RFs para login/autenticação.
+* [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — a entidade/tabela `usuario` não possui a coluna `senha` (em linha com a delegação ao Supabase Auth), mas o modelo lógico define `id` como `INT` em vez de `UUID` ([PEN-017](./pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).
 
 # Opções
 

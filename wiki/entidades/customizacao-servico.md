@@ -12,6 +12,7 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
 ---
 
 # Descrição
@@ -20,21 +21,23 @@ Entidade que reifica o registro de preço e duração de um [Serviço](./servico
 
 A ausência desse registro indica que o serviço não atende à respectiva categoria de veículo, bloqueando sua seleção no agendamento ([RF-009](../requisitos/rf-009-customizacao-preco-duracao-servico.md), [RN-002](../regras-de-negocio/rn-002-customizacao-servicos-por-veiculo.md)).[^requisitos] [^regras-de-negocio] (localização: tabela RF, linha RF09; RN02)
 
-No banco PostgreSQL (`categoria_veiculo_servico`), a leitura (`SELECT`) é pública ([RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)) para consulta de preços e durações, enquanto `INSERT`, `UPDATE` e `DELETE` ([Hard delete](../glossario/hard-delete.md)) são restritos ao lava-jato responsável ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, subseção 3 e tabela RESUMO; Seção 3.B) O uso de exclusão física frente a [RNF-005](../requisitos/rnf-005-soft-delete.md) está em aberto em [PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md).
+No banco PostgreSQL (`categoria_veiculo_servico`), a leitura (`SELECT`) é pública ([RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)) para consulta de preços e durações, enquanto `INSERT`, `UPDATE` e `DELETE` ([Hard delete](../glossario/hard-delete.md)) são restritos ao lava-jato responsável ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, subseção 3 e tabela RESUMO; Seção 3.B) Nos diagramas MER, `categoria_veiculo_servico` é modelada como entidade associativa no conceitual e tabela com chave substituta `id (PK INT)` no lógico, tipando `preco` como `FLOAT` e `duracao` como `TIME` ([PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico) O uso de exclusão física frente a [RNF-005](../requisitos/rnf-005-soft-delete.md) está em aberto em [PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md).
 
 # Atributos
 
 | Nome | Descrição | Obrigatório? | Origem |
 |---|---|---|---|
-| categoria do veículo | [Categoria de veículo](../glossario/categoria-de-veiculo.md) contemplada (`moto`, `carro`, `pickup`, `caminhão`, `van`, `SUV`). | Sim | explicita |
-| preço | Valor cobrado pelo serviço para essa categoria de veículo. | Sim | explicita |
-| duração | Tempo estimado de execução do serviço para essa categoria de veículo. | Sim | explicita |
+| id | Identificador único da customização (`PK INT` no modelo lógico).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico) | Sim | explicita |
+| categoria do veículo | Referência à [Categoria de Veículo](./categoria-veiculo.md) (`id_categoria_veiculo FK INT`; `moto`, `carro`, `pickup`, `caminhão`, `van`, `SUV`).[^diagrama-mer] | Sim | explicita |
+| preço | Valor cobrado pelo serviço para essa categoria de veículo (`preco FLOAT` no modelo lógico; ver [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)). | Sim | explicita |
+| duração | Tempo estimado de execução do serviço para essa categoria de veículo (`duracao TIME` no modelo lógico; ver [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)). | Sim | explicita |
 
 # Relacionamentos
 
-* Um(a) Customização de Serviço pertence a [Serviço](./servico.md) (cardinalidade: 1..N para 1; combinação única de serviço e categoria do veículo).[^minimundo] (localização: parágrafo 5)
+* Um(a) Customização de Serviço associa [Serviço](./servico.md) (`id_servico`) e [Categoria de Veículo](./categoria-veiculo.md) (`id_categoria_veiculo`) (cardinalidade: `0..N` para `1` em cada ponta no modelo lógico; `0..N` em `servico` e `1..N` em `categoria_veiculo` no conceitual — ver [PEN-019](../pendencias/pen-019-divergencias-cardinalidade-conceitual-logico.md)).[^minimundo] [^diagrama-mer] (localização: minimundo parágrafo 5; Modelo Conceitual e Lógico BRMW)
 
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
+[^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)

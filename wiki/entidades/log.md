@@ -1,5 +1,6 @@
 # Log de entidades
 
 ## 2026-12-09
+* **Ingest**: Criadas 3 entidades de domínio ([Categoria de Veículo](categoria-veiculo.md), [Categoria de Serviço](categoria-servico.md) e [Dia da Semana](dia-da-semana.md)) e atualizadas as 11 entidades existentes com atributos, tipos físicos, chaves PK/FK, cardinalidades e divergências dos [Diagramas MER](../fontes/diagrama-mer.md).
 * **Ingest**: Criada a entidade [Telefone](telefone.md) (`telefone` e `usuario_telefone`) e atualizadas as 10 entidades existentes com mapeamento físico PostgreSQL e políticas de acesso de Segurança e Controle de Acesso (confirmando [Customização de Serviço](customizacao-servico.md) como `origem: explicita`).
 * **Ingest**: Criadas 10 entidades ([Usuário](usuario.md), [Cliente](cliente.md), [Lava-jato](lava-jato.md), [Dia de Expediente](dia-de-expediente.md), [Veículo](veiculo.md), [Serviço](servico.md), [Customização de Serviço](customizacao-servico.md), [Agendamento](agendamento.md), [Avaliação](avaliacao.md) e [Notificação](notificacao.md)) a partir do minimundo e refinadas com regras de negócio e requisitos.

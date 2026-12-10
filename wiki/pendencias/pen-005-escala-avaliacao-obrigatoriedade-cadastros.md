@@ -13,6 +13,7 @@ sources:
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: uc05, resource: /fontes/uc05-gerenciar-veiculos.md, title: Caso de Uso UC05 - Gerenciar Veículos }
   - { id: uc17, resource: /fontes/uc17-avaliar-servico-realizado.md, title: Caso de Uso UC17 - Avaliar Serviço Realizado }
+  - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
 ---
 
 # Pergunta
@@ -27,6 +28,7 @@ sources:
 * [Minimundo](../fontes/minimundo.md) (parágrafos 2, 3, 4 e 5) e [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-004](../requisitos/rf-004-cadastro-dias-expediente.md), [RF-007](../requisitos/rf-007-dados-veiculo.md), [RF-018](../requisitos/rf-018-avaliacao-servicos-cliente.md).
 * [UC-005](../casos-de-uso/uc-005-gerenciar-veiculos.md) (`EX02`) — confirma impedimento de placa duplicada ("Este veículo já está cadastrado no sistema"), ainda sem explicitar formato ou se a unicidade é global ou por cliente.
 * [UC-017](../casos-de-uso/uc-017-avaliar-servico-realizado.md) (Seção 5 passo 6) — menciona "conforme a escala definida pelo sistema", mantendo em aberto a definição da escala da nota.
+* [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — o modelo conceitual anota explicitamente `Estrelas (1 a 5)` para `nivel_satisfacao` em [Avaliação](../entidades/avaliacao.md), e o modelo lógico tipa a coluna como `INT`, oferecendo resposta proposta no MER para o item 1 (aguardando confirmação humana).
 
 # Opções
 
