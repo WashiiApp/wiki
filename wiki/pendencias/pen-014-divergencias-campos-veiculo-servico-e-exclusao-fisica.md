@@ -15,6 +15,9 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
 ---
 
 # Pergunta
@@ -31,6 +34,10 @@ sources:
 * [UC-006](../casos-de-uso/uc-006-gerenciar-servicos.md) (`EX01` e `EX04`) — lista apenas nome/categoria como obrigatórios e trata tentativa de exclusão física condicionada a agendamentos ativos.
 * [UC-013](../casos-de-uso/uc-013-gerenciar-status-agendamento.md) (`FA01` passo 2) — solicita opcionalmente um "motivo do cancelamento".
 * [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — confirmam `marca` e `id_categoria_veiculo` em [Veículo](../entidades/veiculo.md) e `descricao` em [Serviço](../entidades/servico.md), e não incluem `motivo_cancelamento` em [Agendamento](../entidades/agendamento.md).
+* **Atualização via contratos REST ([ClienteController](../fontes/contrato-cliente-controller.md), [LavaJatoController](../fontes/contrato-lava-jato-controller.md) e [AgendamentoController](../fontes/contrato-agendamento-controller.md)):**
+  * Itens 1 e 2: `VeiculoDTO` inclui `marca` e `categoria`, e os payloads de serviço (`POST`/`PUT .../servicos`) incluem `descricao`.
+  * Item 3: `LavaJatoController` expõe tanto `DELETE /lavajatos/{lavaJatoId}/servicos/{servicoId}` quanto `PATCH .../status` (`{ "ativo": true }`), mantendo a dúvida sobre exclusão física vs. desativação.
+  * Item 4: `PATCH /agendamentos/{agendamentoId}/cancelar` (sem corpo) e `PATCH /agendamentos/{agendamentoId}/status` (`{ "status": ... }`) **não** possuem campo de `motivo do cancelamento`.
 
 # Opções
 

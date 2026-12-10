@@ -13,6 +13,8 @@ sources:
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
 ---
 
 # Descrição
@@ -22,6 +24,8 @@ Entidade que representa um serviço oferecido por um [Lava-jato](./lava-jato.md)
 No banco PostgreSQL (tabela `servico`), a leitura (`SELECT`) pública é permitida apenas para serviços ativos (`ativo = true`, [RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md)), enquanto `INSERT` e `UPDATE` são restritos ao lava-jato proprietário do catálogo ([RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, subseção ANON e tabela RESUMO; Seção 3.B) Sobre a visibilidade de serviços inativos (`ativo = false`) para o próprio lava-jato e no histórico de agendamentos, consulte [PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md).
 
 Sobre a lista completa de categorias de serviço ("etc."), consulte [PEN-004](../pendencias/pen-004-busca-proximidade-categorias-mapas.md). Sobre bloqueio de serviços inativos em agendamentos, consulte [PEN-007](../pendencias/pen-007-relacao-status-ativo-soft-delete.md). Os diagramas MER confirmam a presença de `descricao` e a normalização da categoria por meio da tabela [Categoria de Serviço](./categoria-servico.md) (`id_categoria_servico FK INT`).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico)
+
+Nos contratos REST (`LavaJatoController` e `AgendamentoController`), confirmam-se `id` como `UUID`, `descricao` no payload de criação/edição, unicidade do nome do serviço dentro do mesmo lava-jato (`409 Conflict` em `PUT`), e bloqueio de serviços inativos (`ativo = false`) tanto na consulta de horários disponíveis (`404 Not Found`) quanto na criação de agendamentos (`400 Bad Request`).[^contrato-lava-jato-controller] [^contrato-agendamento-controller] (localização: `LavaJatoController` seções Serviços e Horários disponíveis; `AgendamentoController` `POST /agendamentos`) Contudo, `POST .../servicos` cria o serviço sem customizações iniciais de preço ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md)), `DELETE .../servicos/{servicoId}` coexiste com `PATCH .../status` sem explicitar soft vs. hard delete ([PEN-014](../pendencias/pen-014-divergencias-campos-veiculo-servico-e-exclusao-fisica.md)), e `PATCH .../status` retorna `500` quando o token está ausente ([PEN-022](../pendencias/pen-022-seguranca-rotas-publicas-avaliacao-sem-token-erros-http.md)).
 
 # Atributos
 
@@ -46,3 +50,5 @@ Sobre a lista completa de categorias de serviço ("etc."), consulte [PEN-004](..
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
 [^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)
+[^contrato-agendamento-controller]: [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md)

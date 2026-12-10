@@ -13,6 +13,8 @@ sources:
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
 ---
 
 # Descrição
@@ -21,13 +23,15 @@ Especialização de [Usuário](./usuario.md) que representa os clientes finais d
 
 No banco PostgreSQL (tabela `cliente`), não há acesso para `anon`; `SELECT`, `INSERT` e `UPDATE` são restritos estritamente ao próprio perfil autenticado (`id = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.A) Nos diagramas MER, `cliente` inclui o atributo `cpf` e divide o nome em `primeiro_nome` e `sobrenome` (em divergência com [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md); ver [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)), além de tipar `id` como `PK, FK INT` no modelo lógico em contraste com `UUID`/`auth.uid()` ([PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico)
 
+Nos contratos REST (`AuthController` e `ClienteController`), confirmam-se o identificador `UUID`, a divisão em `nome`/`sobrenome` (no registro) e `primeiroNome`/`sobreNome` (em `ClienteResponse`/`PUT /clientes/{id}`), e a obrigatoriedade e unicidade do `cpf` com 11 dígitos numéricos (`409 Conflict` em duplicidade).[^contrato-auth-controller] [^contrato-cliente-controller] (localização: `AuthController` `POST /auth/register/cliente`; `ClienteController` seção Perfil) Os contratos adicionam `telefone` (string única em `ClienteResponse`/`PUT`) e `createdAt`/`updatedAt`, mas não oferecem endpoint de exclusão de conta de cliente ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md), [PEN-024](../pendencias/pen-024-lacunas-endpoints-requisitos-contratos-api.md)).
+
 # Atributos
 
 | Nome | Descrição | Obrigatório? | Origem |
 |---|---|---|---|
 | id | Identificador herdado de [Usuário](./usuario.md) (`PK, FK INT` no modelo lógico; `UUID`/`auth.uid()` em segurança; ver [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).[^diagrama-mer] [^seguranca] | Sim | explicita |
-| nome completo / primeiro_nome e sobrenome | Nome civil completo em [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md); nos diagramas MER, atributo composto `nome` subdividido em `primeiro_nome` e `sobrenome` (`VARCHAR`).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico) | Sim | explicita |
-| cpf | Cadastro de Pessoa Física (`VARCHAR` no modelo lógico; ausente no minimundo e requisitos, ver [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico) | Sim (a confirmar) | explicita |
+| nome completo / primeiro_nome e sobrenome | Nome civil completo em [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md); nos diagramas MER, atributo composto `nome` subdividido em `primeiro_nome` e `sobrenome` (`VARCHAR`); na API, `nome`/`sobrenome` no registro e `primeiroNome`/`sobreNome` no perfil.[^diagrama-mer] [^contrato-auth-controller] [^contrato-cliente-controller] (localização: Modelo Conceitual e Lógico; `AuthController`; `ClienteController`) | Sim | explicita |
+| cpf | Cadastro de Pessoa Física (`VARCHAR` no modelo lógico; 11 dígitos numéricos e único nos contratos REST, ver [RN-013](../regras-de-negocio/rn-013-validacao-unicidade-cpf-padroes-cadastrais.md) e [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)).[^diagrama-mer] [^contrato-auth-controller] [^contrato-cliente-controller] | Sim | explicita |
 
 # Relacionamentos
 
@@ -41,3 +45,5 @@ No banco PostgreSQL (tabela `cliente`), não há acesso para `anon`; `SELECT`, `
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
 [^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)
+[^contrato-auth-controller]: [Contrato de API - AuthController](../fontes/contrato-auth-controller.md)
+[^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)

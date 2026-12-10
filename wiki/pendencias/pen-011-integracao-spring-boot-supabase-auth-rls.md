@@ -11,6 +11,7 @@ sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
 ---
 
 # Pergunta
@@ -25,6 +26,7 @@ sources:
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2 e Seção 3) — especifica usuários logados via Supabase Auth (`anon` e `authenticated`), identificação por `auth.uid()` (UUID) e exige `authenticated` para `INSERT` em `usuario`, `cliente` e `lava_jato`.
 * [PEN-006](./pen-006-notificacoes-automaticas-manuais-autenticacao.md) — já apontava a ausência de RFs para login/autenticação.
 * [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — a entidade/tabela `usuario` não possui a coluna `senha` (em linha com a delegação ao Supabase Auth), mas o modelo lógico define `id` como `INT` em vez de `UUID` ([PEN-017](./pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).
+* **Atualização via contrato REST ([AuthController](../fontes/contrato-auth-controller.md)):** Confirma que o backend Spring Boot recebe `senha` no registro/login e atua como intermediário com o provedor de autenticação externo (`502 Bad Gateway` em falha do provedor, retorno de `access_token` e `refresh_token`), resolvendo o item 3 na camada de API mas mantendo em aberto como as conexões ao PostgreSQL propagam `auth.uid()` e as políticas RLS (item 1).
 
 # Opções
 

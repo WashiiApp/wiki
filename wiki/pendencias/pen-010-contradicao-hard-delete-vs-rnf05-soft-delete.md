@@ -11,6 +11,8 @@ sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Pergunta
@@ -24,6 +26,7 @@ sources:
 * [RNF-005](../requisitos/rnf-005-soft-delete.md) (`requisitos.md`, tabela RNF, linha RNF05) — determina implementar soft delete para preservar os registros originais e seus históricos, sem listar exceções.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2, subseção 3 e tabela `RESUMO`; Seção 3.B, 3.D, 3.E e 3.F) — habilita `DELETE` (Hard Delete) em `agendamento_servico`, `telefone`, `usuario_telefone`, `avaliacao` e `categoria_veiculo_servico` (além da inconsistência em `disponibilidade` registrada em [PEN-009](./pen-009-contradicao-delete-tabela-disponibilidade.md)).
 * [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) — impede duplicidade de feedback por atendimento, sem mencionar edição ou exclusão de avaliações.
+* **Atualização via contratos REST ([ClienteController](../fontes/contrato-cliente-controller.md) e [LavaJatoController](../fontes/contrato-lava-jato-controller.md)):** `DELETE /clientes/{clienteId}/veiculos/{veiculoId}` confirma soft delete explícito ("veículo marcado como inativo"), enquanto `LavaJatoController` expõe rotas `DELETE` em `lavajatos`, `expedientes`, `servicos`, `avaliacoes` e `precos` (sem detalhar se `lavajatos` e `servicos` aplicam exclusão física ou lógica).
 
 # Opções
 

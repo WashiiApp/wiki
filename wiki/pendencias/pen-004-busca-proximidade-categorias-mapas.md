@@ -10,6 +10,8 @@ verified: []
 sources:
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-categoria-servico-controller, resource: /fontes/contrato-categoria-servico-controller.md, title: Contrato de API - CategoriaServicoController }
 ---
 
 # Pergunta
@@ -24,6 +26,7 @@ sources:
 * [RF-008](../requisitos/rf-008-gerenciamento-servicos-lava-jato.md) e [RF-021](../requisitos/rf-021-pesquisa-servicos-categorias.md) — mantêm `"etc."` sem lista fechada.
 * [RF-020](../requisitos/rf-020-pesquisa-lava-jatos-localidade-proximidade.md) — sem regra de negócio de filtragem ou raio.
 * [RF-023](../requisitos/rf-023-integracao-mapas-geolocalizacao.md) — não especifica provedor nem modo de traçado de rota (embutido no app ou redirecionamento externo).
+* **Atualização via contratos REST ([LavaJatoController](../fontes/contrato-lava-jato-controller.md) e [CategoriaServicoController](../fontes/contrato-categoria-servico-controller.md)):** `GET /lavajatos/proximos` define busca por coordenadas (`latitude` e `longitude` obrigatórias), `raioKm` (padrão 10 km, máximo 100 km) e `limite` (padrão 20, intervalo 1–100), retornando `distanciaMetros`; `GET /categorias-servicos` lista categorias sem enumerar valores fechados no contrato, e seguem ausentes busca por cidade/estado, busca global de serviços por categoria e provedor de mapas ([PEN-024](./pen-024-lacunas-endpoints-requisitos-contratos-api.md)).
 
 # Opções
 

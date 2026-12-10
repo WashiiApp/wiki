@@ -12,6 +12,11 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-notificacao-controller, resource: /fontes/contrato-notificacao-controller.md, title: Contrato de API - NotificacaoController }
 ---
 
 # Visão geral do domínio
@@ -65,8 +70,14 @@ erDiagram
 
 * **Normalização física confirmada em `seguranca.md` e `diagrama-mer.md`:** Os diagramas BRMW confirmam as 15 tabelas descritas em `seguranca.md` (incluindo `telefone`, `usuario_telefone`, `categoria_veiculo_servico`, `agendamento_servico`, `categoria_servico`, `categoria_veiculo` e `dias_semana`/`dias_semanas`), detalhando ainda `ddd`/`numero` em [Telefone](../entidades/telefone.md) e a escala `Estrelas (1 a 5)` em [Avaliação](../entidades/avaliacao.md).[^seguranca] [^diagrama-mer] (localização: segurança Seções 2 e 3; Modelo Conceitual e Modelo Lógico BRMW)
 * **Divergências e lacunas trazidas pelos diagramas MER:** Chaves `INT` vs `UUID` (`auth.uid()`), erros tipográficos/de tipagem no lógico (`notificacao.titulo INT`, `avalicao`, `idCLIENTE`/`idSERVICO`, `dias_semanas`, `coordenadas INT`, `usuario_telefone` com três colunas `PK`) em [PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md); novos campos (`cpf`, `primeiro_nome`/`sobrenome`, `cep`) e ausência de `id_agendamento` em `avaliacao` e de `id_lavajato` em `agendamento` em [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md); e divergências de cardinalidade mínima entre conceitual, lógico e regras em [PEN-019](../pendencias/pen-019-divergencias-cardinalidade-conceitual-logico.md).
-* **Demais divergências em aberto:** Status `em andamento` em [Agendamento](../entidades/agendamento.md) (ausente no `Enum` do conceitual, [PEN-001](../pendencias/pen-001-status-em-andamento-agendamento.md)), múltiplos turnos e obrigatoriedade cadastral ([PEN-005](../pendencias/pen-005-escala-avaliacao-obrigatoriedade-cadastros.md)), distinção entre `status ativo` e `soft delete` ([PEN-007](../pendencias/pen-007-relacao-status-ativo-soft-delete.md)), exclusão física vs `RNF-005` ([PEN-009](../pendencias/pen-009-contradicao-delete-tabela-disponibilidade.md), [PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md)) e destino da coluna `senha` (ausente nos diagramas MER, [PEN-011](../pendencias/pen-011-integracao-spring-boot-supabase-auth-rls.md)).
+* **Demais divergências em aberto:** Status `em andamento` em [Agendamento](../entidades/agendamento.md) (ausente no `Enum` do conceitual e nos contratos REST, [PEN-001](../pendencias/pen-001-status-em-andamento-agendamento.md)), múltiplos turnos e obrigatoriedade cadastral ([PEN-005](../pendencias/pen-005-escala-avaliacao-obrigatoriedade-cadastros.md)), distinção entre `status ativo` e `soft delete` ([PEN-007](../pendencias/pen-007-relacao-status-ativo-soft-delete.md)), exclusão física vs `RNF-005` ([PEN-009](../pendencias/pen-009-contradicao-delete-tabela-disponibilidade.md), [PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md)) e destino da coluna `senha` (ausente nos diagramas MER, [PEN-011](../pendencias/pen-011-integracao-spring-boot-supabase-auth-rls.md)).
+* **Alinhamentos e divergências trazidos pelos contratos REST:** Os sete controllers confirmam o uso de `UUID`, `cpf`, nome dividido, `cep`, `latitude`/`longitude`, `lavaJatoId` em `AgendamentoRequest` e escala `1–5` em `Avaliação`, adicionando timestamps `createdAt`/`updatedAt` em `Cliente` e `Notificação`, mas expõem `telefone` como campo textual único no perfil em vez da tabela normalizada [Telefone](../entidades/telefone.md) ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md)).[^contrato-auth-controller] [^contrato-cliente-controller] [^contrato-agendamento-controller] [^contrato-lava-jato-controller] [^contrato-notificacao-controller]
 
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
 [^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)
+[^contrato-auth-controller]: [Contrato de API - AuthController](../fontes/contrato-auth-controller.md)
+[^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)
+[^contrato-agendamento-controller]: [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)
+[^contrato-notificacao-controller]: [Contrato de API - NotificacaoController](../fontes/contrato-notificacao-controller.md)

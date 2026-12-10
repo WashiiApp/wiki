@@ -10,6 +10,8 @@ generated: { by: gemini/gemini-4, at: 2026-12-09T21:55:00-03:00 }
 verified: []
 sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Regra
@@ -27,6 +29,7 @@ Quando um usuário autenticado (`authenticated`) tentar visualizar registros pri
 
 * A leitura (`SELECT`) de `lava_jato`, `servico` (ativos), `disponibilidade`, `categoria_veiculo_servico` e `avaliacao` é pública conforme [RN-008](./rn-008-acesso-publico-vitrine-catalogo.md).
 * **Contradições em aberto:** Divergência sobre permissão de `DELETE` em `disponibilidade` ([PEN-009](../pendencias/pen-009-contradicao-delete-tabela-disponibilidade.md)) e uso de [Hard delete](../glossario/hard-delete.md) em `telefone`, `usuario_telefone`, `categoria_veiculo_servico` e `avaliacao` face a [RNF-005](../requisitos/rnf-005-soft-delete.md) ([PEN-010](../pendencias/pen-010-contradicao-hard-delete-vs-rnf05-soft-delete.md)).
+* **Contradições na API REST:** Embora `ClienteController` exija token Bearer e valide titularidade em todas as rotas (retornando `400 Bad Request` na divergência), `LavaJatoController` mantém rotas públicas na configuração atual (chegando a aceitar `POST .../avaliacoes` sem token e a retornar `500` em `PATCH .../status` sem token — ver [PEN-022](../pendencias/pen-022-seguranca-rotas-publicas-avaliacao-sem-token-erros-http.md)).[^contrato-cliente-controller] [^contrato-lava-jato-controller]
 
 # Entidades afetadas
 
@@ -38,6 +41,8 @@ Quando um usuário autenticado (`authenticated`) tentar visualizar registros pri
 
 # Rastreabilidade
 
-* Rege [RNF-002](../requisitos/rnf-002-seguranca-rls.md), [RNF-006](../requisitos/rnf-006-controle-privilegios-grant-revoke.md), [RNF-007](../requisitos/rnf-007-autenticacao-supabase-auth.md), [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-004](../requisitos/rf-004-cadastro-dias-expediente.md), [RF-006](../requisitos/rf-006-gerenciamento-veiculos-cliente.md), [RF-008](../requisitos/rf-008-gerenciamento-servicos-lava-jato.md), [RF-009](../requisitos/rf-009-customizacao-preco-duracao-servico.md) e [RF-018](../requisitos/rf-018-avaliacao-servicos-cliente.md).
+* Rege [RNF-002](../requisitos/rnf-002-seguranca-rls.md), [RNF-006](../requisitos/rnf-006-controle-privilegios-grant-revoke.md), [RNF-007](../requisitos/rnf-007-autenticacao-supabase-auth.md), [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-004](../requisitos/rf-004-cadastro-dias-expediente.md), [RF-006](../requisitos/rf-006-gerenciamento-veiculos-cliente.md), [RF-008](../requisitos/rf-008-gerenciamento-servicos-lava-jato.md), [RF-009](../requisitos/rf-009-customizacao-preco-duracao-servico.md), [RF-018](../requisitos/rf-018-avaliacao-servicos-cliente.md) e [RF-028](../requisitos/rf-028-atualizacao-cadastral-foto-perfil-conta.md).
 
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
+[^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)

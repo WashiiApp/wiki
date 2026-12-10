@@ -1,6 +1,7 @@
 # Log de pendencias
 
 ## 2026-12-10
+* **Ingest**: Abertas 3 pendências ([PEN-022](pen-022-seguranca-rotas-publicas-avaliacao-sem-token-erros-http.md) a [PEN-024](pen-024-lacunas-endpoints-requisitos-contratos-api.md)) e atualizadas 13 pendências ([PEN-001](pen-001-status-em-andamento-agendamento.md), [PEN-004](pen-004-busca-proximidade-categorias-mapas.md) a [PEN-011](pen-011-integracao-spring-boot-supabase-auth-rls.md), [PEN-014](pen-014-divergencias-campos-veiculo-servico-e-exclusao-fisica.md), [PEN-015](pen-015-autenticacao-e-selecao-veiculo-consulta-disponibilidade.md), [PEN-017](pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md) e [PEN-018](pen-018-novos-campos-e-lacunas-estruturais-mer.md)) decorrentes da ingestão dos 7 contratos REST de controllers.
 * **Ingest**: Abertas 2 pendências ([PEN-020](pen-020-invalidacao-cache-ttls-e-compatibilidade-rls.md) e [PEN-021](pen-021-omissao-notificacao-caffeine-distribuido-jackson3.md)) decorrentes da ingestão de [Estratégia de Cache Aside](../fontes/estrategia-cache-aside.md).
 
 ## 2026-12-09

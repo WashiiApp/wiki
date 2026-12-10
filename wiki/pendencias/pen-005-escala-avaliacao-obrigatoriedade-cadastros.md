@@ -14,6 +14,9 @@ sources:
   - { id: uc05, resource: /fontes/uc05-gerenciar-veiculos.md, title: Caso de Uso UC05 - Gerenciar Veículos }
   - { id: uc17, resource: /fontes/uc17-avaliar-servico-realizado.md, title: Caso de Uso UC17 - Avaliar Serviço Realizado }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Pergunta
@@ -29,6 +32,11 @@ sources:
 * [UC-005](../casos-de-uso/uc-005-gerenciar-veiculos.md) (`EX02`) — confirma impedimento de placa duplicada ("Este veículo já está cadastrado no sistema"), ainda sem explicitar formato ou se a unicidade é global ou por cliente.
 * [UC-017](../casos-de-uso/uc-017-avaliar-servico-realizado.md) (Seção 5 passo 6) — menciona "conforme a escala definida pelo sistema", mantendo em aberto a definição da escala da nota.
 * [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Conceitual e Modelo Lógico BRMW) — o modelo conceitual anota explicitamente `Estrelas (1 a 5)` para `nivel_satisfacao` em [Avaliação](../entidades/avaliacao.md), e o modelo lógico tipa a coluna como `INT`, oferecendo resposta proposta no MER para o item 1 (aguardando confirmação humana).
+* **Atualização parcial via contratos REST ([AuthController](../fontes/contrato-auth-controller.md), [ClienteController](../fontes/contrato-cliente-controller.md) e [LavaJatoController](../fontes/contrato-lava-jato-controller.md)):**
+  * Item 1 confirmado nos contratos: `POST .../avaliacoes` valida `nivelSatisfacao` inteiro na faixa `1–5`.
+  * Item 2 esclarecido na API: `POST /auth/register/cliente` e `POST /auth/register/lava-jato` **não** solicitam `fotoPerfil` no cadastro inicial, sendo o envio feito posteriormente via `PATCH .../foto-perfil` ([PEN-023](./pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md)).
+  * Item 3: `ClienteController` (`POST`/`PUT .../veiculos`) retorna `409 Conflict` para placa duplicada e `400` para placa inválida, sem especificar a regex nem se a unicidade é global ou por cliente.
+  * Item 4: `POST`/`PUT /lavajatos/{id}/expedientes` aceita lista de `ExpedienteRequest`, mas sem explicitar restrição de múltiplos turnos por dia ou feriados.
 
 # Opções
 

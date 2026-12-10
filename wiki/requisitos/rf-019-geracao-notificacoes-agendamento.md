@@ -12,6 +12,7 @@ verified: []
 sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
+  - { id: contrato-notificacao-controller, resource: /fontes/contrato-notificacao-controller.md, title: Contrato de API - NotificacaoController }
 ---
 
 # Descrição
@@ -21,12 +22,14 @@ O sistema deve gerar [Notificações](../entidades/notificacao.md) vinculadas a 
 # Critérios de aceitação
 
 * Toda notificação deve estar associada a um único agendamento e identificar se o remetente é `cliente` ou `lava-jato`.
-* Dúvidas sobre geração automática versus envio manual e ausência de requisitos de leitura constam em [PEN-006](../pendencias/pen-006-notificacoes-automaticas-manuais-autenticacao.md).
+* A leitura e a marcação como lida são especificadas em [RF-027](./rf-027-consultar-marcar-leitura-notificacoes.md) a partir do contrato `NotificacaoController`, que não expõe endpoint `POST` para envio manual; dúvidas sobre envio manual permanecem em [PEN-006](../pendencias/pen-006-notificacoes-automaticas-manuais-autenticacao.md).[^contrato-notificacao-controller]
 
 # Rastreabilidade
 
+* Regido por [RN-010](../regras-de-negocio/rn-010-isolamento-transacional-cliente-lava-jato.md).
 * Envolve as entidades [Notificação](../entidades/notificacao.md) e [Agendamento](../entidades/agendamento.md).
-* Relacionado a [RNF-004](./rnf-004-comunicacao-tempo-real.md). Sem regra de negócio específica nas fontes atuais ([PEN-006](../pendencias/pen-006-notificacoes-automaticas-manuais-autenticacao.md)).
+* Relacionado a [RF-027](./rf-027-consultar-marcar-leitura-notificacoes.md) e [RNF-004](./rnf-004-comunicacao-tempo-real.md).
 
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
+[^contrato-notificacao-controller]: [Contrato de API - NotificacaoController](../fontes/contrato-notificacao-controller.md)

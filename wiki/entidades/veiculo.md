@@ -13,6 +13,7 @@ sources:
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
 ---
 
 # Descrição
@@ -20,6 +21,8 @@ sources:
 Entidade que representa cada veículo cadastrado e gerenciado por um [Cliente](./cliente.md), utilizado como alvo único de cada [Agendamento](./agendamento.md).[^minimundo] (localização: parágrafos 4 e 6)
 
 Sua inativação e exclusão são condicionadas à ausência de agendamentos ativos segundo [RN-005](../regras-de-negocio/rn-005-validacao-veiculo-ativo.md). No banco PostgreSQL (tabela `veiculo`), não há acesso para `anon`, e `SELECT`, `INSERT` e `UPDATE` (sem `DELETE`) são restritos exclusivamente ao cliente titular (`id_cliente = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.C) Os diagramas MER confirmam todos os atributos de [RF-007](../requisitos/rf-007-dados-veiculo.md) (incluindo `marca` e vínculo com [Categoria de Veículo](./categoria-veiculo.md) via `id_categoria_veiculo`), reforçando [PEN-014](../pendencias/pen-014-divergencias-campos-veiculo-servico-e-exclusao-fisica.md).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico)
+
+Nos contratos REST (`ClienteController`), `DELETE /clientes/{clienteId}/veiculos/{veiculoId}` confirma o mecanismo de [soft delete](../glossario/soft-delete.md) marcando o veículo como inativo (`204 No Content`, [PEN-007](../pendencias/pen-007-relacao-status-ativo-soft-delete.md)), e `POST`/`PUT` confirmam `marca`, `modelo`, `cor`, `placa` (única, retornando `409 Conflict` em duplicidade) e `categoria` (informada pelo nome no `VeiculoDTO`).[^contrato-cliente-controller] (localização: seção Veículos) Contudo, `VeiculoDTO` omite `id` e `ativo` na resposta de listagem e busca por placa ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md)).
 
 # Atributos
 
@@ -44,3 +47,4 @@ Sua inativação e exclusão são condicionadas à ausência de agendamentos ati
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
 [^seguranca]: [Segurança e Controle de Acesso do sistema Washii](../fontes/seguranca.md)
 [^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)
+[^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)

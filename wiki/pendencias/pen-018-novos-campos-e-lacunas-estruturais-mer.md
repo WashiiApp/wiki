@@ -13,6 +13,11 @@ sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: uc17, resource: /fontes/uc17-avaliar-servico-realizado.md, title: Caso de Uso UC17 - Avaliar Serviço Realizado }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-notificacao-controller, resource: /fontes/contrato-notificacao-controller.md, title: Contrato de API - NotificacaoController }
 ---
 
 # Pergunta
@@ -28,6 +33,10 @@ sources:
 * [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md) e [Minimundo](../fontes/minimundo.md) (parágrafo 2) — citam apenas `nome completo` para [Cliente](../entidades/cliente.md), sem mencionar `cpf`.
 * [RN-007](../regras-de-negocio/rn-007-elegibilidade-avaliacao.md) e [UC-017](../casos-de-uso/uc-017-avaliar-servico-realizado.md) — exigem vínculo entre avaliação e agendamento concluído para impedir avaliações sem atendimento concluído ou duplicadas para o mesmo agendamento.
 * [RN-001](../regras-de-negocio/rn-001-validacao-capacidade-simultanea.md), [RN-010](../regras-de-negocio/rn-010-isolamento-transacional-cliente-lava-jato.md) e [RF-025](../requisitos/rf-025-exibicao-horarios-disponiveis.md) — associam diretamente cada agendamento a um único lava-jato.
+* **Atualização via contratos REST:**
+  * Itens 1 e 2 confirmados na API: [AuthController](../fontes/contrato-auth-controller.md) e [ClienteController](../fontes/contrato-cliente-controller.md) exigem `cpf` (11 dígitos, único) e nome dividido (`nome`/`sobrenome` no registro e `primeiroNome`/`sobreNome` no perfil), além de `cep` obrigatório em [Lava-jato](../entidades/lava-jato.md); também adicionam `createdAt`/`updatedAt` em `ClienteResponse` e `createdAt` em `NotificacaoResponse` ([NotificacaoController](../fontes/contrato-notificacao-controller.md)).
+  * Item 3: [LavaJatoController](../fontes/contrato-lava-jato-controller.md) (`GET`/`POST .../avaliacoes`) também omite `agendamentoId` e retorna `409 Conflict` indicando que o cliente já avaliou o serviço (sem diferenciar múltiplos agendamentos).
+  * Item 4 confirmado na API: [AgendamentoController](../fontes/contrato-agendamento-controller.md) (`POST /agendamentos`) exige `lavaJatoId` diretamente em `AgendamentoRequest`.
 
 # Opções
 

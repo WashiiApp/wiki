@@ -12,6 +12,7 @@ verified: []
 sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Descrição
@@ -21,12 +22,14 @@ O sistema deve permitir que os [Lava-jatos](../atores/lava-jato.md) cadastrem se
 # Critérios de aceitação
 
 * Os registros cadastrados passam a limitar os horários válidos de agendamento conforme [RN-003](../regras-de-negocio/rn-003-restricao-horario-expediente.md).
+* Os contratos `POST`, `GET`, `PUT` e `DELETE /lavajatos/{id}/expedientes` validam que `horarioTermino` seja posterior a `horarioInicio` ([RN-014](../regras-de-negocio/rn-014-consistencia-servicos-expediente-limites-busca.md)) e exigem `diaSemanaId` (`UUID`), ainda sem endpoint dedicado para listar dias da semana ([PEN-024](../pendencias/pen-024-lacunas-endpoints-requisitos-contratos-api.md)).[^contrato-lava-jato-controller] (localização: seção Expediente)
 * Questões sobre múltiplos turnos no mesmo dia e feriados constam em [PEN-005](../pendencias/pen-005-escala-avaliacao-obrigatoriedade-cadastros.md).
 
 # Rastreabilidade
 
-* Regido por [RN-003](../regras-de-negocio/rn-003-restricao-horario-expediente.md).
-* Envolve as entidades [Dia de Expediente](../entidades/dia-de-expediente.md) e [Lava-jato](../entidades/lava-jato.md).
+* Regido por [RN-003](../regras-de-negocio/rn-003-restricao-horario-expediente.md) e [RN-014](../regras-de-negocio/rn-014-consistencia-servicos-expediente-limites-busca.md).
+* Envolve as entidades [Dia de Expediente](../entidades/dia-de-expediente.md), [Dia da Semana](../entidades/dia-da-semana.md) e [Lava-jato](../entidades/lava-jato.md).
 
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)

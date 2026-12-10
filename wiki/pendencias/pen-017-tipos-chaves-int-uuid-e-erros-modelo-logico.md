@@ -11,6 +11,13 @@ sources:
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
+  - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
+  - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: contrato-notificacao-controller, resource: /fontes/contrato-notificacao-controller.md, title: Contrato de API - NotificacaoController }
+  - { id: contrato-categoria-servico-controller, resource: /fontes/contrato-categoria-servico-controller.md, title: Contrato de API - CategoriaServicoController }
+  - { id: contrato-categoria-veiculo-controller, resource: /fontes/contrato-categoria-veiculo-controller.md, title: Contrato de API - CategoriaVeiculoController }
 ---
 
 # Pergunta
@@ -29,6 +36,7 @@ sources:
 * [Diagramas MER](../fontes/diagrama-mer.md) (Modelo Lógico BRMW) — apresenta todas as PKs/FKs como `INT`, `notificacao.titulo INT`, tabela `avalicao` (`idCLIENTE`, `idSERVICO`), `dias_semanas`, `usuario_telefone` com três colunas `PK`, `lava_jato.coordenadas INT`, `preco`/`preco_total FLOAT` e `duracao`/`duracao_total TIME`.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 3) — exige `auth.uid()` (`UUID` do Supabase Auth) para `usuario.id`, `cliente.id`, `lava_jato.id` e `veiculo.id_cliente`, além de citar `avaliacao` e `dias_semana`.
 * [RF-003](../requisitos/rf-003-cadastro-dados-lava-jato.md) e [RF-023](../requisitos/rf-023-integracao-mapas-geolocalizacao.md) — exigem coordenadas geográficas (latitude/longitude) para mapas e rotas.
+* **Evidência nos contratos REST (`AuthController`, `ClienteController`, `AgendamentoController`, `LavaJatoController`, `NotificacaoController`, `CategoriaServicoController`, `CategoriaVeiculoController`):** Todos os 7 contratos confirmam `UUID` para todas as chaves primárias e estrangeiras, `latitude`/`longitude` decimais para coordenadas, `titulo` textual em `NotificacaoResponse`, `preco`/`precoTotal` decimais e `duracao`/`duracaoTotal` no formato `TIME` (`"HH:mm:ss"`), além de `duracaoTotalMinutos` inteiro em `/horarios-disponiveis` — reforçando a Opção 1 de correção do Modelo Lógico BRMW.
 
 # Opções
 

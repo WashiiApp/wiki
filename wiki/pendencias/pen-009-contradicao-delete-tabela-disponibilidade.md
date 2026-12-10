@@ -9,6 +9,7 @@ generated: { by: gemini/gemini-4, at: 2026-12-09T21:55:00-03:00 }
 verified: []
 sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Pergunta
@@ -19,6 +20,7 @@ A tabela `disponibilidade` (correspondente a [Dia de Expediente](../entidades/di
 
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 2, subseção `AUTHENTICATED` item 2 e tabela `RESUMO`) — concede apenas `SELECT`, `INSERT` e `UPDATE` para `authenticated` na tabela `disponibilidade` (sem `DELETE`).
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) (Seção 3.B, item `disponibilidade`) — declara política RLS para `INSERT / UPDATE / DELETE` ("Gerenciamento exclusivo do lava-jato dono da agenda").
+* **Evidência nos contratos REST ([LavaJatoController](../fontes/contrato-lava-jato-controller.md)):** O contrato expõe `DELETE /lavajatos/{id}/expedientes/{expedienteId}` (`204 No Content`), confirmando a necessidade operacional da exclusão de expedientes (em linha com a política RLS e reforçando a correção do `GRANT DELETE` ou sua substituição por inativação lógica).
 
 # Opções
 

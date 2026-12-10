@@ -10,6 +10,7 @@ verified: []
 sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
 ---
 
 # Pergunta
@@ -21,6 +22,7 @@ sources:
 
 * [RF-014](../requisitos/rf-014-cancelamento-agendamento-cliente.md) e [RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md) — não definem antecedência nem terminalidade de estados.
 * [RNF-004](../requisitos/rnf-004-comunicacao-tempo-real.md) — cita "comunicação em tempo real entre clientes e lava-jatos" sem especificar protocolo nem eventos abrangidos.
+* **Atualização parcial via contrato REST ([AgendamentoController](../fontes/contrato-agendamento-controller.md)):** `PATCH /agendamentos/{agendamentoId}/cancelar` confirma que o cliente só pode cancelar enquanto o status for `AGENDADO` (`409` se `CONCLUIDO` ou outro status) e não impõe prazo mínimo de antecedência; já o item 2 (eventos e protocolo em tempo real de [RNF-004](../requisitos/rnf-004-comunicacao-tempo-real.md)) segue ausente nos contratos ([PEN-024](./pen-024-lacunas-endpoints-requisitos-contratos-api.md)).
 
 # Opções
 

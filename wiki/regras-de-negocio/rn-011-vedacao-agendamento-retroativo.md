@@ -11,11 +11,13 @@ verified: []
 sources:
   - { id: uc01, resource: /fontes/uc01-realizar-agendamento.md, title: Caso de Uso UC01 - Realizar Agendamento }
   - { id: uc10, resource: /fontes/uc10-consultar-disponibilidade.md, title: Caso de Uso UC10 - Consultar Disponibilidade }
+  - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
+  - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
 ---
 
 # Regra
 
-Quando um [Cliente](../atores/cliente.md) tentar consultar disponibilidade ou realizar um [Agendamento](../entidades/agendamento.md) em uma data ou horário anterior ao momento atual (retroativo), então o sistema deve impedir a seleção do período e exibir um alerta informando que não é possível consultar ou agendar horários retroativos.[^uc01] [^uc10] (localização: UC01 Seção 7 EX04; UC10 Seção 7 EX05)
+Quando um [Cliente](../atores/cliente.md) tentar consultar disponibilidade ou realizar um [Agendamento](../entidades/agendamento.md) em uma data ou horário anterior ao momento atual (retroativo), então o sistema deve impedir a seleção do período e exibir um alerta informando que não é possível consultar ou agendar horários retroativos.[^uc01] [^uc10] (localização: UC01 Seção 7 EX04; UC10 Seção 7 EX05) Os contratos REST confirmam explicitamente essa regra em `POST /agendamentos` (`"A data e hora do agendamento devem ser futuras."`) e em `GET /lavajatos/{id}/horarios-disponiveis` (`"A data consultada não pode estar no passado."`).[^contrato-agendamento-controller] [^contrato-lava-jato-controller] (localização: `AgendamentoController` `POST /agendamentos`; `LavaJatoController` seção Horários disponíveis)
 
 # Exceções
 
@@ -33,3 +35,5 @@ Quando um [Cliente](../atores/cliente.md) tentar consultar disponibilidade ou re
 
 [^uc01]: [Caso de Uso UC01 - Realizar Agendamento](../fontes/uc01-realizar-agendamento.md)
 [^uc10]: [Caso de Uso UC10 - Consultar Disponibilidade](../fontes/uc10-consultar-disponibilidade.md)
+[^contrato-agendamento-controller]: [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md)
+[^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)
