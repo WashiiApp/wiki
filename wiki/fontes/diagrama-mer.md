@@ -14,7 +14,9 @@ verified: []
 
 Consulte o [arquivo original](../../raw/diagrama-mer.md), que referencia as duas imagens geradas no **brModelo Web (BRMW)**:
 
+![[../../raw/assets/modelo_conceitual.jpg]]
 * [Modelo Conceitual (imagem)](../../raw/assets/modelo_conceitual.jpg) — cabeçalho `26/08/2026, 21:32` (`Conceptual model - BRMW`).
+![[../../raw/assets/modelo_logico.jpg]]
 * [Modelo Lógico (imagem)](../../raw/assets/modelo_logico.jpg) — cabeçalho `26/08/2026, 21:56` (`Logic model - BRMW`).
 
 # Resumo
