@@ -15,5 +15,5 @@ GEMINI.md   instruções para Gemini CLI      (gerado)
 2. Responda às **Pendências** — elas são a principal saída do ingest.
 3. Faça perguntas à wiki; peça "salve como Síntese" para respostas úteis.
 4. Periodicamente: `pip install pyyaml && python tools/lint.py`, e peça "faça um lint da wiki".
-5. Para mudar as regras do agente, edite **`tools/esquema.base.md`** e rode `./tools/gerar-esquemas.sh` (mantém CLAUDE.md e GEMINI.md iguais).
+5. Para mudar as regras do agente, edite **`tools/esquema.base.md`** e rode `./tools/gerar-esquemas.py` (mantém CLAUDE.md e GEMINI.md iguais).
 6. `git init`: o histórico mostra o que o agente mudou e permite revisar.
