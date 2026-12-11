@@ -15,6 +15,7 @@ sources:
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
   - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
   - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
+  - { id: object-store, resource: /fontes/object-store.md, title: Estratégia de Object Storage para Fotos de Perfil }
 ---
 
 # Descrição
@@ -23,7 +24,7 @@ Especialização de [Usuário](./usuario.md) que representa os clientes finais d
 
 No banco PostgreSQL (tabela `cliente`), não há acesso para `anon`; `SELECT`, `INSERT` e `UPDATE` são restritos estritamente ao próprio perfil autenticado (`id = auth.uid()`, [RN-009](../regras-de-negocio/rn-009-isolamento-dados-privados-titularidade.md)).[^seguranca] (localização: Seção 2, tabela RESUMO; Seção 3.A) Nos diagramas MER, `cliente` inclui o atributo `cpf` e divide o nome em `primeiro_nome` e `sobrenome` (em divergência com [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md); ver [PEN-018](../pendencias/pen-018-novos-campos-e-lacunas-estruturais-mer.md)), além de tipar `id` como `PK, FK INT` no modelo lógico em contraste com `UUID`/`auth.uid()` ([PEN-017](../pendencias/pen-017-tipos-chaves-int-uuid-e-erros-modelo-logico.md)).[^diagrama-mer] (localização: Modelo Conceitual e Modelo Lógico)
 
-Nos contratos REST (`AuthController` e `ClienteController`), confirmam-se o identificador `UUID`, a divisão em `nome`/`sobrenome` (no registro) e `primeiroNome`/`sobreNome` (em `ClienteResponse`/`PUT /clientes/{id}`), e a obrigatoriedade e unicidade do `cpf` com 11 dígitos numéricos (`409 Conflict` em duplicidade).[^contrato-auth-controller] [^contrato-cliente-controller] (localização: `AuthController` `POST /auth/register/cliente`; `ClienteController` seção Perfil) Os contratos adicionam `telefone` (string única em `ClienteResponse`/`PUT`) e `createdAt`/`updatedAt`, mas não oferecem endpoint de exclusão de conta de cliente ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md), [PEN-024](../pendencias/pen-024-lacunas-endpoints-requisitos-contratos-api.md)).
+Nos contratos REST (`AuthController` e `ClienteController`), confirmam-se o identificador `UUID`, a divisão em `nome`/`sobrenome` (no registro) e `primeiroNome`/`sobreNome` (em `ClienteResponse`/`PUT /clientes/{id}`), e a obrigatoriedade e unicidade do `cpf` com 11 dígitos numéricos (`409 Conflict` em duplicidade).[^contrato-auth-controller] [^contrato-cliente-controller] (localização: `AuthController` `POST /auth/register/cliente`; `ClienteController` seção Perfil) Os contratos adicionam `telefone` (string única em `ClienteResponse`/`PUT`) e `createdAt`/`updatedAt`, mas não oferecem endpoint de exclusão de conta de cliente ([PEN-023](../pendencias/pen-023-divergencias-estruturais-contratos-rest-modelo-dominio.md), [PEN-024](../pendencias/pen-024-lacunas-endpoints-requisitos-contratos-api.md)). Na camada de mídia ([RNF-011](../requisitos/rnf-011-armazenamento-objetos-s3-fotos-perfil.md)), a foto de perfil herdada de [Usuário](./usuario.md) é classificada como **baixa leitura / baixa escrita** e armazenada no caminho `clientes/{id}/perfil.{ext}` no bucket público `fotos-perfil` (exposição da URL pública em [PEN-026](../pendencias/pen-026-privacidade-bucket-publico-e-ciclo-exclusao-fotos.md)).[^object-store] (localização: Baixa leitura / Baixa escrita e ClienteService/ClienteController)
 
 # Atributos
 
@@ -47,3 +48,4 @@ Nos contratos REST (`AuthController` e `ClienteController`), confirmam-se o iden
 [^diagrama-mer]: [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](../fontes/diagrama-mer.md)
 [^contrato-auth-controller]: [Contrato de API - AuthController](../fontes/contrato-auth-controller.md)
 [^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)
+[^object-store]: [Estratégia de Object Storage para Fotos de Perfil](../fontes/object-store.md)

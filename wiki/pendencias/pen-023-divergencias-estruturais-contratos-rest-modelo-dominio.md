@@ -15,6 +15,7 @@ sources:
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
   - { id: diagrama-mer, resource: /fontes/diagrama-mer.md, title: Diagramas MER (Modelo Conceitual e Lógico) }
   - { id: uc06, resource: /fontes/uc06-gerenciar-servicos.md, title: Caso de Uso UC06 - Gerenciar Serviços }
+  - { id: object-store, resource: /fontes/object-store.md, title: Estratégia de Object Storage para Fotos de Perfil }
 ---
 
 # Pergunta
@@ -32,6 +33,7 @@ sources:
 * [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md) — `AgendamentoCriadoResponse` usado também em `GET /agendamentos/{id}` e `GET /agendamentos`.
 * [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md) — `PUT /lavajatos/{id}` com `telefone` string e `POST .../servicos` sem lista de preços.
 * [Segurança e Controle de Acesso](../fontes/seguranca.md) e [Diagramas MER](../fontes/diagrama-mer.md) — modelam `telefone` (`ddd`, `numero`) e `usuario_telefone`.
+* [Estratégia de Object Storage para Fotos de Perfil](../fontes/object-store.md) (Refatoração do Modelo de Dados e DTOs) — menciona `fotoPerfil` como `String` em `AtualizacaoLavaJatoRequest`, enquanto o contrato `PUT /lavajatos/{id}` em [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md) não expõe `fotoPerfil` no corpo de atualização cadastral (restringindo o envio a `PATCH /lavajatos/{id}/foto-perfil`).
 
 # Opções
 

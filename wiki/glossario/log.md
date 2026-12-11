@@ -1,5 +1,8 @@
 # Log de glossario
 
+## 2026-12-11
+* **Ingest**: Criados os termos [Controle de concorrência otimista](controle-de-concorrencia-otimista.md) e [Object Storage](object-storage.md) a partir de `acid_cap.md` e `object_store.md`.
+
 ## 2026-12-10
 * **Ingest**: Criados os termos [Cache Aside](cache-aside.md) e [TTL (Time-To-Live)](ttl.md) a partir de Estratégia de Cache Aside.
 

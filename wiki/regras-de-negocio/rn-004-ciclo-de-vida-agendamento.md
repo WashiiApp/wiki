@@ -13,13 +13,14 @@ sources:
   - { id: regras-de-negocio, resource: /fontes/regras-de-negocio.md, title: Regras de Negócio }
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
   - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
+  - { id: acid-cap, resource: /fontes/acid-cap.md, title: Controle de Concorrência Otimista em Agendamentos (ACID e CAP) }
 ---
 
 # Regra
 
 Quando um [Agendamento](../entidades/agendamento.md) é criado, então ele nasce obrigatoriamente com o status inicial `agendado`. Posteriormente, seu status pode transicionar para `concluído` exclusivamente por ação do [Lava-jato](../atores/lava-jato.md), ou para `cancelado` por ação de ambas as partes ([Cliente](../atores/cliente.md) ou [Lava-jato](../atores/lava-jato.md)).[^regras-de-negocio] [^minimundo] (localização: RN04; minimundo parágrafo 6)
 
-O contrato REST `AgendamentoController` confirma exatamente esses três valores (`AGENDADO`, `CANCELADO` e `CONCLUIDO`), define que o cliente só pode cancelar quando o status é `AGENDADO` (`PATCH /agendamentos/{agendamentoId}/cancelar`) e que o lava-jato não pode retornar o status para `AGENDADO` (`PATCH /agendamentos/{agendamentoId}/status`), retornando `409 Conflict` para transições inválidas ou conflitos concorrentes.[^contrato-agendamento-controller] (localização: seções Criação e consulta e Alteração de estado)
+O contrato REST `AgendamentoController` confirma exatamente esses três valores (`AGENDADO`, `CANCELADO` e `CONCLUIDO`), define que o cliente só pode cancelar quando o status é `AGENDADO` (`PATCH /agendamentos/{agendamentoId}/cancelar`) e que o lava-jato não pode retornar o status para `AGENDADO` (`PATCH /agendamentos/{agendamentoId}/status`), retornando `409 Conflict` para transições inválidas ou conflitos concorrentes.[^contrato-agendamento-controller] (localização: seções Criação e consulta e Alteração de estado) Para garantir consistência em alterações concorrentes de status, essas duas operações utilizam bloqueio otimista com `@Version`, até duas retentativas via `@Retryable` e invalidação do cache de horários disponíveis ([RNF-010](../requisitos/rnf-010-controle-concorrencia-otimista-agendamento.md)).[^acid-cap] (localização: Resumo e Atividades realizadas)
 
 # Exceções
 
@@ -37,3 +38,4 @@ O contrato REST `AgendamentoController` confirma exatamente esses três valores 
 [^regras-de-negocio]: [Regras de Negócio do sistema Washii](../fontes/regras-de-negocio.md)
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
 [^contrato-agendamento-controller]: [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md)
+[^acid-cap]: [Controle de Concorrência Otimista em Agendamentos (ACID e CAP)](../fontes/acid-cap.md)

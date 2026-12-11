@@ -1,5 +1,8 @@
 # Log de entidades
 
+## 2026-12-11
+* **Ingest**: Atualizadas [Agendamento](agendamento.md) (`versao` / `@Version` e limitação na criação concorrente), [Usuário](usuario.md) (`fotoPerfil` como URL pública `String`), [Cliente](cliente.md) e [Lava-jato](lava-jato.md) (chaves no bucket `fotos-perfil` e invalidação do cache Redis) a partir de `acid_cap.md` e `object_store.md`.
+
 ## 2026-12-10
 * **Ingest**: Atualizadas as 14 entidades ([Usuário](usuario.md), [Cliente](cliente.md), [Lava-jato](lava-jato.md), [Telefone](telefone.md), [Veículo](veiculo.md), [Categoria de Veículo](categoria-veiculo.md), [Categoria de Serviço](categoria-servico.md), [Serviço](servico.md), [Customização de Serviço](customizacao-servico.md), [Dia de Expediente](dia-de-expediente.md), [Dia da Semana](dia-da-semana.md), [Agendamento](agendamento.md), [Avaliação](avaliacao.md) e [Notificação](notificacao.md)) com confirmações de chaves UUID, campos de DTO, validações e divergências dos 7 contratos REST de controllers.
 

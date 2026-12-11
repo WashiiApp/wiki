@@ -12,6 +12,7 @@ verified: []
 sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: minimundo, resource: /fontes/minimundo.md, title: Minimundo }
+  - { id: acid-cap, resource: /fontes/acid-cap.md, title: Controle de Concorrência Otimista em Agendamentos (ACID e CAP) }
 ---
 
 # Descrição
@@ -22,6 +23,7 @@ O sistema deve validar e impedir a realização de um [Agendamento](../entidades
 
 * A validação considera atendimentos ativos conforme [RN-001](../regras-de-negocio/rn-001-validacao-capacidade-simultanea.md).
 * A definição da janela de sobreposição (início versus duração total) está pendente em [PEN-002](../pendencias/pen-002-sobreposicao-horarios-expediente.md).
+* O bloqueio otimista (`@Version`) implementado em [Agendamento](../entidades/agendamento.md) ([RNF-010](./rnf-010-controle-concorrencia-otimista-agendamento.md)) protege apenas alterações de status no mesmo registro e não impede, por si só, que duas novas reservas simultâneas ultrapassem a capacidade simultânea ([PEN-025](../pendencias/pen-025-concorrencia-criacao-agendamentos-e-versao-mer.md)).[^acid-cap] (localização: Resultado, parágrafo 2)
 
 # Rastreabilidade
 
@@ -30,3 +32,4 @@ O sistema deve validar e impedir a realização de um [Agendamento](../entidades
 
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^minimundo]: [Minimundo do sistema Washii](../fontes/minimundo.md)
+[^acid-cap]: [Controle de Concorrência Otimista em Agendamentos (ACID e CAP)](../fontes/acid-cap.md)
