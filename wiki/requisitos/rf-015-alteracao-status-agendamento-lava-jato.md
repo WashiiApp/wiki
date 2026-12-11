@@ -12,6 +12,7 @@ verified: []
 sources:
   - { id: requisitos, resource: /fontes/requisitos.md, title: Requisitos }
   - { id: contrato-agendamento-controller, resource: /fontes/contrato-agendamento-controller.md, title: Contrato de API - AgendamentoController }
+  - { id: acid-cap, resource: /fontes/acid-cap.md, title: Controle de Concorrência Otimista em Agendamentos (ACID e CAP) }
 ---
 
 # Descrição
@@ -25,6 +26,7 @@ O sistema deve permitir que o [Lava-jato](../atores/lava-jato.md) altere o statu
 * Apenas o lava-jato pode alterar o status do agendamento para `concluído` ([RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md)).
 * O lava-jato também pode alterar o status para `cancelado` ([RN-004](../regras-de-negocio/rn-004-ciclo-de-vida-agendamento.md)), sem campo para motivo no payload de `PATCH .../status` ([PEN-014](../pendencias/pen-014-divergencias-campos-veiculo-servico-e-exclusao-fisica.md)).[^contrato-agendamento-controller]
 * O endpoint rejeita retorno para `AGENDADO` (`400 Bad Request`) e retorna `409 Conflict` em transição não permitida ou conflito concorrente.[^contrato-agendamento-controller]
+* O método `atualizarStatus` (`AgendamentoService`) é protegido por [controle de concorrência otimista](../glossario/controle-de-concorrencia-otimista.md) (`@Version`), com `@Retryable` (até duas novas tentativas em conflito de versão), resposta `409 Conflict` e invalidação do cache de horários disponíveis do lava-jato no Redis ([RNF-010](./rnf-010-controle-concorrencia-otimista-agendamento.md)).[^acid-cap] (localização: Resumo e Atividades realizadas, itens 3, 4, 6 e 8)
 
 # Rastreabilidade
 
@@ -33,3 +35,4 @@ O sistema deve permitir que o [Lava-jato](../atores/lava-jato.md) altere o statu
 
 [^requisitos]: [Requisitos do sistema Washii](../fontes/requisitos.md)
 [^contrato-agendamento-controller]: [Contrato de API - AgendamentoController](../fontes/contrato-agendamento-controller.md)
+[^acid-cap]: [Controle de Concorrência Otimista em Agendamentos (ACID e CAP)](../fontes/acid-cap.md)

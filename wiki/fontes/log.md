@@ -1,5 +1,8 @@
 # Log de fontes
 
+## 2026-12-11
+* **Ingest**: Registradas as fontes [Controle de Concorrência Otimista em Agendamentos (ACID e CAP)](acid-cap.md) (`raw/acid_cap.md`) e [Estratégia de Object Storage para Fotos de Perfil](object-store.md) (`raw/object_store.md`).
+
 ## 2026-12-10
 * **Ingest**: Registradas as 7 fontes de contratos REST: [AgendamentoController](contrato-agendamento-controller.md), [AuthController](contrato-auth-controller.md), [CategoriaServicoController](contrato-categoria-servico-controller.md), [CategoriaVeiculoController](contrato-categoria-veiculo-controller.md), [ClienteController](contrato-cliente-controller.md), [LavaJatoController](contrato-lava-jato-controller.md) e [NotificacaoController](contrato-notificacao-controller.md).
 * **Ingest**: Registrada a fonte [Estratégia de Cache Aside do sistema Washii](estrategia-cache-aside.md) (`raw/estrategia-cache-aside.md`).

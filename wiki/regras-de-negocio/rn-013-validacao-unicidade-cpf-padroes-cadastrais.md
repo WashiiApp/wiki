@@ -12,6 +12,7 @@ sources:
   - { id: contrato-auth-controller, resource: /fontes/contrato-auth-controller.md, title: Contrato de API - AuthController }
   - { id: contrato-cliente-controller, resource: /fontes/contrato-cliente-controller.md, title: Contrato de API - ClienteController }
   - { id: contrato-lava-jato-controller, resource: /fontes/contrato-lava-jato-controller.md, title: Contrato de API - LavaJatoController }
+  - { id: object-store, resource: /fontes/object-store.md, title: Estratégia de Object Storage para Fotos de Perfil }
 ---
 
 # Regra
@@ -21,7 +22,7 @@ Quando um [Usuário](../entidades/usuario.md) se cadastra, autentica ou atualiza
 1. **CPF único do Cliente:** O `cpf` do [Cliente](../entidades/cliente.md) deve conter exatamente 11 dígitos numéricos e ser único no sistema, retornando `409 Conflict` em caso de duplicidade.[^contrato-auth-controller] [^contrato-cliente-controller] (localização: `AuthController` `POST /auth/register/cliente`; `ClienteController` `PUT /clientes/{id}`)
 2. **Senha:** No cadastro, a senha deve possuir entre 8 e 72 caracteres; no login, no máximo 72 caracteres.[^contrato-auth-controller] (localização: seção Cadastro e Autenticação)
 3. **Endereço e Coordenadas:** O `estado` (UF) no cadastro de cliente deve seguir o padrão de duas letras; no cadastro de [Lava-jato](../entidades/lava-jato.md), `cep` e `cnpj` devem respeitar seus formatos válidos e `coordenadas` (`latitude` entre -90 e 90 e `longitude` entre -180 e 180) devem estar dentro dos limites geográficos.[^contrato-auth-controller] [^contrato-lava-jato-controller] (localização: `AuthController` `POST /auth/register/*`; `LavaJatoController` `GET /lavajatos/proximos`)
-4. **Foto de perfil:** O arquivo enviado para foto de perfil deve ser uma imagem válida nos formatos JPEG, PNG ou WEBP.[^contrato-cliente-controller] [^contrato-lava-jato-controller] (localização: `PATCH .../foto-perfil`)
+4. **Foto de perfil:** O arquivo enviado para foto de perfil deve ser não nulo/não vazio, possuir formato MIME válido (`image/jpeg`, `image/png` ou `image/webp`) e respeitar o limite máximo de **5 MB** ([RNF-011](../requisitos/rnf-011-armazenamento-objetos-s3-fotos-perfil.md)).[^contrato-cliente-controller] [^contrato-lava-jato-controller] [^object-store] (localização: `PATCH .../foto-perfil`; `object_store` Configuração de Multipart e Serviços)
 
 # Exceções
 
@@ -35,9 +36,10 @@ Quando um [Usuário](../entidades/usuario.md) se cadastra, autentica ou atualiza
 
 # Rastreabilidade
 
-* Rege [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-003](../requisitos/rf-003-cadastro-dados-lava-jato.md), [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md), [RF-026](../requisitos/rf-026-autenticacao-gestao-sessao.md) e [RF-028](../requisitos/rf-028-atualizacao-cadastral-foto-perfil-conta.md).
+* Rege [RF-002](../requisitos/rf-002-cadastro-informacoes-basicas-usuario.md), [RF-003](../requisitos/rf-003-cadastro-dados-lava-jato.md), [RF-005](../requisitos/rf-005-cadastro-nome-cliente.md), [RF-026](../requisitos/rf-026-autenticacao-gestao-sessao.md), [RF-028](../requisitos/rf-028-atualizacao-cadastral-foto-perfil-conta.md) e [RNF-011](../requisitos/rnf-011-armazenamento-objetos-s3-fotos-perfil.md).
 * Complementa [RN-006](./rn-006-unicidade-validacao-estabelecimento.md).
 
 [^contrato-auth-controller]: [Contrato de API - AuthController](../fontes/contrato-auth-controller.md)
 [^contrato-cliente-controller]: [Contrato de API - ClienteController](../fontes/contrato-cliente-controller.md)
 [^contrato-lava-jato-controller]: [Contrato de API - LavaJatoController](../fontes/contrato-lava-jato-controller.md)
+[^object-store]: [Estratégia de Object Storage para Fotos de Perfil](../fontes/object-store.md)

@@ -7,8 +7,10 @@
 * [Contrato de API - ClienteController](contrato-cliente-controller.md) - Especificação dos endpoints REST para consulta e atualização de perfil, foto de perfil e gerenciamento de veículos do cliente.
 * [Contrato de API - LavaJatoController](contrato-lava-jato-controller.md) - Especificação dos endpoints REST de busca por proximidade, dados cadastrais, expediente, serviços, avaliações, preços por categoria e horários disponíveis.
 * [Contrato de API - NotificacaoController](contrato-notificacao-controller.md) - Especificação dos endpoints REST para consulta paginada ou filtrada de notificações de clientes e lava-jatos e marcação de leitura.
+* [Controle de Concorrência Otimista em Agendamentos (ACID e CAP)](acid-cap.md) - Relato técnico da implementação de bloqueio otimista com JPA @Version, retentativas via Spring Resilience e HTTP 409 Conflict nas mudanças de status de agendamentos.
 * [Diagramas MER (Modelo Conceitual e Lógico) do sistema Washii](diagrama-mer.md) - Documentação visual em BRMW do Modelo Conceitual e do Modelo Lógico do banco de dados do sistema Washii.
 * [Estratégia de Cache Aside do sistema Washii](estrategia-cache-aside.md) - Relato técnico da implementação híbrida de Cache Aside com Redis, Caffeine, serialização Jackson 3 e fallback automático ao banco de dados.
+* [Estratégia de Object Storage para Fotos de Perfil](object-store.md) - Relato técnico da adoção de Object Storage compatível com S3 (Supabase Storage) para armazenamento de fotos de perfil de clientes e lava-jatos, substituindo byte[] por URLs públicas.
 * [Minimundo do sistema Washii](minimundo.md) - Descrição narrativa do domínio, atores, entidades, relacionamentos e regras principais do sistema Washii.
 * [Regras de Negócio do sistema Washii](regras-de-negocio.md) - Especificação das sete regras de negócio (RN01 a RN07) sobre capacidade, serviços, expediente, ciclo de vida, veículos, unicidade e avaliações.
 * [Requisitos do sistema Washii](requisitos.md) - Especificação de 25 Requisitos Funcionais (RF01 a RF25) e 5 Requisitos Não Funcionais (RNF01 a RNF05) do sistema Washii.

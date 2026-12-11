@@ -1,5 +1,8 @@
 # Log de sinteses
 
+## 2026-12-11
+* **Update**: Atualizadas [Arquitetura de Cache do sistema Washii](arquitetura-cache.md) e [Matriz de Rastreabilidade do sistema Washii](matriz-rastreabilidade.md) após ingestão de [Controle de Concorrência Otimista em Agendamentos](../fontes/acid-cap.md) e [Estratégia de Object Storage](../fontes/object-store.md).
+
 ## 2026-12-10
 * **Update**: Criada [Contratos de API REST do sistema Washii](contratos-api.md) e atualizados [Modelo Conceitual do sistema Washii](modelo-conceitual.md) e [Matriz de Rastreabilidade do sistema Washii](matriz-rastreabilidade.md) após ingestão dos 7 contratos REST de controllers.
 * **Update**: Criada [Arquitetura de Cache do sistema Washii](arquitetura-cache.md) e atualizada [Matriz de Rastreabilidade do sistema Washii](matriz-rastreabilidade.md) após ingestão de [Estratégia de Cache Aside](../fontes/estrategia-cache-aside.md).

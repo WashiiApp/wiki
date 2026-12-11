@@ -10,11 +10,13 @@ verified: []
 sources:
   - { id: estrategia-cache-aside, resource: /fontes/estrategia-cache-aside.md, title: Estratégia de Cache Aside }
   - { id: seguranca, resource: /fontes/seguranca.md, title: Segurança e Controle de Acesso }
+  - { id: acid-cap, resource: /fontes/acid-cap.md, title: Controle de Concorrência Otimista em Agendamentos (ACID e CAP) }
+  - { id: object-store, resource: /fontes/object-store.md, title: Estratégia de Object Storage para Fotos de Perfil }
 ---
 
 # Pergunta
 
-1. Além da criação de um novo agendamento, quais outras mutações invalidam `HorarioDisponivelRedisService` (por exemplo: cancelamento pelo cliente em [RF-014](../requisitos/rf-014-cancelamento-agendamento-cliente.md), alteração de status pelo lava-jato em [RF-015](../requisitos/rf-015-alteracao-status-agendamento-lava-jato.md) / [UC-013](../casos-de-uso/uc-013-gerenciar-status-agendamento.md), alteração de [Dia de Expediente](../entidades/dia-de-expediente.md), alteração de capacidade simultânea do [Lava-jato](../entidades/lava-jato.md) e alteração de duração em [Customização de Serviço](../entidades/customizacao-servico.md))?
+1. Além da criação de um novo agendamento, quais outras mutações invalidam `HorarioDisponivelRedisService` (já confirmado em [Controle de Concorrência Otimista em Agendamentos](../fontes/acid-cap.md) para cancelamento pelo cliente em [RF-014](../requisitos/rf-014-cancelamento-agendamento-cliente.md) e alteração de status pelo lava-jato em [RF-015](../requisitos/rf-015-alteracao-status-agendamento-lava-jato.md); restam confirmar alteração de [Dia de Expediente](../entidades/dia-de-expediente.md), alteração de capacidade simultânea do [Lava-jato](../entidades/lava-jato.md) e alteração de duração em [Customização de Serviço](../entidades/customizacao-servico.md))? E quais mutações além da foto de perfil (`lavaJatoCache.invalidarCache(id)`, confirmada em [Estratégia de Object Storage](../fontes/object-store.md)) invalidam `LavaJatoRedisService` e `ServicoRedisService`?
 2. Quais são os valores numéricos exatos de [TTL](../glossario/ttl.md) para cada serviço Redis (`LavaJatoRedisService`, `ServicoRedisService`, `ExpedienteRedisService` e o "TTL curto" de `HorarioDisponivelRedisService`)?
 3. Como `LavaJatoRedisService` e `ServicoRedisService` garantem conformidade com [RNF-002](../requisitos/rnf-002-seguranca-rls.md) e [RN-008](../regras-de-negocio/rn-008-acesso-publico-vitrine-catalogo.md) na exibição de registros ativos vs. inativos para `anon` e para o dono ([PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md))?
 
@@ -22,6 +24,7 @@ sources:
 
 * [Estratégia de Cache Aside](../fontes/estrategia-cache-aside.md) (Atividades realizadas, itens 2 e 3) — menciona "TTL curto e invalidação passiva imediata a cada novo agendamento" e "invalidação imediata por eventos de mutação", sem detalhar valores de TTL, eventos cruzados nem interação com RLS.
 * [Arquitetura de Segurança e Controle de Acesso](../sinteses/arquitetura-seguranca.md) e [PEN-012](../pendencias/pen-012-granularidade-rls-perfis-e-visibilidade-inativos.md) — restringem leitura anônima de `servico` a `ativo = true` e exigem separação por perfil.
+* **Atualização parcial via laboratórios:** [Controle de Concorrência Otimista em Agendamentos](../fontes/acid-cap.md) (Atividades realizadas, item 8) confirmou invalidação do cache de horários disponíveis nas operações `cancelarPeloCliente` e `atualizarStatus`; [Estratégia de Object Storage para Fotos de Perfil](../fontes/object-store.md) (`LavaJatoService`) confirmou invalidação de `LavaJatoRedisService` (`lavaJatoCache.invalidarCache(id)`) ao atualizar a foto de perfil.
 
 # Opções
 
